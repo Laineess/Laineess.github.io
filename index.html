@@ -2,971 +2,430 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Carlos González Laines — Portafolio</title>
-<meta name="description" content="Portafolio de Carlos González Laines, ingeniero de software enfocado en Inteligencia Artificial y desarrollo web.">
-<meta name="theme-color" content="#0d0d1a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos González Laines, portafolio</title>
+<meta name="description" content="Carlos González Laines, ingeniero de software enfocado en backend, web, cloud e IA. Java, Spring, Python, MongoDB y AWS.">
+<meta name="theme-color" content="#7c8fd9">
+<link rel="canonical" href="https://laineess.github.io/">
+
+<!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://laineess.github.io/">
+<meta property="og:title" content="Carlos González Laines, ingeniero de software">
+<meta property="og:description" content="Backend, web, cloud e IA. Ocho proyectos contados como un combate por turnos frente al Nevado de Toluca.">
+<meta property="og:image" content="https://laineess.github.io/assets/img/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un lagarto rapero con lentes oscuros, chaqueta negra y cadenas de oro posa frente al Nevado de Toluca al amanecer.">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<style>
-/* =============================================
-   VARIABLES Y RESET
-   ============================================= */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --red:#CC0000; --red2:#ff3333;
-  --yellow:#FFCB05; --yellow2:#ffe566;
-  --blue:#3B4CCA; --blue2:#6c84f0;
-  --dark:#0d0d1a; --dark2:#141428;
-  --panel:#1a1a35; --panel2:#22224a;
-  --border:#2e2e5a; --border2:#3e3e7a;
-  --green:#00c96e; --white:#f0f0ff;
-  --mono:rgba(255,255,255,0.55);
-  --pixel:'Press Start 2P',monospace;
-  --tech:'Share Tech Mono',monospace;
-  --body:'Rajdhani',sans-serif;
-}
 
-body{
-  background:var(--dark);
-  color:var(--white);
-  font-family:var(--body);
-  overflow-x:hidden;
-  scroll-behavior:smooth;
-}
+<link rel="preload" href="assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/estilo.css">
 
-/* FONDO: grid + gradientes */
-body::before{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:
-    radial-gradient(ellipse 80% 40% at 20% 0%,rgba(38, 15, 167, 0.5) 0%,transparent 60%),
-    radial-gradient(ellipse 60% 30% at 90% 100%,rgba(201, 10, 10, 0.555) 0%,transparent 50%),
-    repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,0.025) 39px,rgba(255,255,255,0.025) 40px),
-    repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,0.025) 39px,rgba(255,255,255,0.025) 40px);
+<!-- El combate solo se activa si la persona no pidió reducir el movimiento -->
+<script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('juego');
+  const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'assets/img/escena/paisaje.png'; document.head.append(l);
 }
+</script>
 
-/* =============================================
-   ICONOS SVG (sprite #i-* al inicio de <body>)
-   ============================================= */
-.ic{
-  width:1em;height:1em;display:inline-block;vertical-align:-.13em;
-  fill:currentColor;flex-shrink:0;
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Carlos González Laines",
+  "alternateName": "Laineess",
+  "url": "https://laineess.github.io/",
+  "image": "https://laineess.github.io/assets/img/yo-480.jpg",
+  "jobTitle": "Ingeniero de software",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Universidad Autónoma del Estado de México" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Toluca", "addressCountry": "MX" },
+  "knowsAbout": ["Java", "Spring", "MongoDB", "Python", "JavaScript", "React", "Node.js", "SQL", "AWS", "Linux", "Arquitectura de software", "Inteligencia Artificial"],
+  "sameAs": ["https://github.com/Laineess", "https://www.linkedin.com/in/carlos-gonz%C3%A1lez-laines-09527a284/"]
 }
-
-/* =============================================
-   LAYOUT
-   ============================================= */
-.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 24px 80px;}
-
-/* =============================================
-   NAV
-   ============================================= */
-nav{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:22px 0;border-bottom:2px solid var(--border);margin-bottom:70px;
-  flex-wrap:wrap;gap:14px;position:sticky;top:0;
-  background:rgba(13,13,26,0.92);backdrop-filter:blur(8px);
-  z-index:100;margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px;
-}
-.logo{display:flex;align-items:center;gap:14px;}
-.pb{
-  width:34px;height:34px;border-radius:50%;
-  background:linear-gradient(180deg,var(--red) 50%,#ffffff 50%);
-  border:3px solid var(--yellow);position:relative;flex-shrink:0;
-  animation:spin 5s linear infinite;
-}
-.pb::after{
-  content:'';position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  width:9px;height:9px;border-radius:50%;background:#eee;border:2px solid #111;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.logo-text{font-family:var(--pixel);font-size:10px;color:var(--yellow);line-height:1.7;}
-.nav-links{display:flex;gap:4px;flex-wrap:wrap;}
-.nav-links a{
-  font-family:var(--pixel);font-size:8px;color:var(--mono);
-  padding:8px 10px;border:1px solid transparent;
-  cursor:pointer;transition:all .2s;text-decoration:none;
-}
-.nav-links a:hover{color:var(--yellow);border-color:rgba(255,203,5,0.4);background:rgba(255,203,5,0.06);}
-
-/* =============================================
-   HERO
-   ============================================= */
-.hero{
-  display:grid;grid-template-columns:1fr 290px;
-  gap:48px;align-items:center;margin-bottom:90px;
-}
-.hero-badge{
-  font-family:var(--pixel);font-size:10px;color:var(--green);
-  background:rgba(0,201,110,0.1);border:1px solid var(--green);
-  display:inline-flex;align-items:center;gap:8px;
-  padding:8px 14px;margin-bottom:22px;
-}
-.badge-dot{
-  width:6px;height:6px;border-radius:50%;background:var(--green);
-  animation:pulse 1.5s ease infinite;
-}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
-.hero-name{
-  font-family:var(--pixel);font-size:25px;line-height:1.9;
-  color:var(--yellow);margin-bottom:12px;
-  text-shadow:3px 3px 0 rgba(204,0,0,0.6);
-}
-.hero-role{
-  font-family:var(--body);font-size:18px;font-weight:600;
-  color:var(--blue2);letter-spacing:3px;text-transform:uppercase;
-  margin-bottom:22px;
-}
-.hero-desc{
-  font-family:var(--body);font-size:16px;color:var(--mono);line-height:1.9;
-  margin-bottom:30px;padding-left:14px;border-left:3px solid var(--yellow);
-}
-.hero-desc strong{color:var(--yellow);font-weight:700;}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
-
-/* BOTONES */
-.btn-r{
-  font-family:var(--pixel);font-size:9px;
-  background:var(--red);color:var(--white);
-  border:2px solid var(--yellow);padding:12px 18px;
-  cursor:pointer;transition:all .15s;text-decoration:none;display:inline-block;
-}
-.btn-r:hover{background:var(--yellow);color:var(--dark);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--red);}
-.btn-o{
-  font-family:var(--pixel);font-size:9px;
-  background:transparent;color:var(--yellow);
-  border:2px solid rgba(255,203,5,0.5);padding:12px 18px;
-  cursor:pointer;transition:all .15s;text-decoration:none;display:inline-block;
-}
-.btn-o:hover{border-color:var(--yellow);background:rgba(255,203,5,0.1);transform:translate(-2px,-2px);}
-.btn-r,.btn-o{display:inline-flex;align-items:center;gap:8px;}
-.btn-r .ic,.btn-o .ic{width:11px;height:11px;}
-
-/* TRAINER CARD */
-.tcard{
-  background:linear-gradient(160deg,var(--panel2),var(--panel));
-  border:2px solid var(--border);position:relative;overflow:hidden;
-}
-.tcard::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:4px;
-  background:linear-gradient(90deg,var(--red),var(--yellow),var(--blue));
-}
-.tcard-top{
-  background:linear-gradient(135deg,var(--blue) 0%,var(--red) 100%);
-  padding:0;text-align:center;position:relative;overflow:hidden;
-}
-.tcard-top::after{
-  content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:repeating-linear-gradient(45deg,transparent,transparent 6px,rgba(0,0,0,0.10) 6px,rgba(0,0,0,0.10) 7px);
-}
-.avatar{
-  width:100%;height:172px;border-radius:0;
-  background:linear-gradient(135deg,var(--blue) 0%,var(--red) 100%);
-  border:0;border-bottom:3px solid var(--yellow);
-  display:block;position:relative;z-index:1;
-  overflow:hidden;box-shadow:none;
-}
-.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 65%;display:block;position:relative;z-index:1;}
-.avatar .ic{width:40px;height:40px;color:rgba(255,255,255,0.7);position:absolute;z-index:0;}
-.tcard-name{font-family:var(--pixel);font-size:9px;color:var(--yellow);position:relative;z-index:1;padding:12px 0 18px;}
-.tcard-body{padding:16px 20px;}
-.trow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
-.tlabel{font-family:var(--tech);font-size:10px;color:var(--mono);letter-spacing:1px;}
-.tval{font-family:var(--body);font-size:14px;font-weight:700;color:var(--white);}
-.tval .ic{width:13px;height:13px;color:var(--yellow);vertical-align:-2px;margin-right:2px;}
-.divider{height:1px;background:var(--border);margin:10px 0;}
-.stat-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
-.sname{font-family:var(--tech);font-size:9px;color:var(--mono);width:44px;}
-.sbar{flex:1;height:6px;background:rgba(0,0,0,0.5);border:1px solid var(--border);overflow:hidden;}
-.sfill{height:100%;animation:fill 1.8s ease-out forwards;}
-@keyframes fill{from{width:0}}
-.snum{font-family:var(--tech);font-size:9px;color:var(--yellow);width:24px;text-align:right;}
-.tcard-id{
-  font-family:var(--tech);font-size:12px;color:rgb(255, 255, 255);
-  padding:10px 20px;border-top:1px solid var(--border);letter-spacing:2px;
-}
-
-/* =============================================
-   SECTIONS
-   ============================================= */
-.section{margin-bottom:90px;}
-.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:36px;}
-.sec-n{
-  font-family:var(--pixel);font-size:7px;color:var(--red);
-  border:1px solid var(--red);background:rgba(204,0,0,0.1);
-  width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-.sec-t{font-family:var(--pixel);font-size:10px;color:var(--yellow);line-height:1.7;}
-.sec-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,203,5,0.5),transparent);}
-
-/* =============================================
-   ABOUT
-   ============================================= */
-.about-box{
-  background:var(--panel);border:1px solid var(--border);padding:36px;position:relative;
-}
-.about-box::before{
-  content:'';position:absolute;top:16px;left:16px;opacity:.6;
-  width:12px;height:12px;background-repeat:no-repeat;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23FFCB05' d='M4 2l10 6-10 6z'/%3E%3C/svg%3E");
-}
-.dialogue{
-  font-family:var(--body);font-size:17px;color:rgba(255,255,255,0.8);
-  line-height:1.9;padding-left:8px;
-}
-.dialogue em{color:var(--yellow);font-style:normal;font-weight:700;}
-.cursor{
-  display:inline-block;width:9px;height:15px;background:var(--yellow);
-  margin-left:3px;vertical-align:middle;animation:blink .8s step-end infinite;
-}
-@keyframes blink{50%{opacity:0}}
-
-/* =============================================
-   SKILLS — logos SVG reales via CDN
-   ============================================= */
-.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;}
-.sk{
-  background:var(--panel);border:1px solid var(--border);
-  padding:16px 10px;text-align:center;cursor:default;
-  transition:all .2s;position:relative;overflow:hidden;
-}
-.sk::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
-.sk.sl::before{background:var(--blue2);}
-.sk.sa::before{background:var(--yellow);}
-.sk.st::before{background:var(--green);}
-.sk.sd::before{background:var(--red2);}
-.sk.so::before{background:rgb(255, 0, 212);}
-.sk:hover{border-color:var(--yellow);transform:translateY(-3px);background:var(--panel2);}
-.sk-logo{
-  width:40px;height:40px;margin:0 auto 10px;
-  display:flex;align-items:center;justify-content:center;
-}
-.sk-logo img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 4px rgba(255,203,5,0.25));}
-.sk-name{font-family:var(--pixel);font-size:10px;color:var(--white);margin-bottom:6px;line-height:1.7;overflow-wrap:anywhere;}
-/* nombres largos de una sola palabra (JAVASCRIPT) en tarjetas angostas */
-.sk-name.xs{font-size:8px;}
-.sk-tag{font-family:var(--tech);font-size:9px;padding:2px 8px;display:inline-block;}
-.sl .sk-tag{background:rgba(59,76,202,0.3);color:#9ab0ff;border:1px solid rgba(108,132,240,0.5);}
-.sa .sk-tag{background:rgba(255,203,5,0.15);color:var(--yellow);border:1px solid rgba(255,203,5,0.4);}
-.st .sk-tag{background:rgba(0,201,110,0.15);color:var(--green);border:1px solid rgba(0,201,110,0.4);}
-.sd .sk-tag{background:rgba(255,51,51,0.15);color:#ff8888;border:1px solid rgba(255,51,51,0.4);}
-.so .sk-tag{background:rgba(255, 0, 212, 0.3);color:#fbff00;border:1px solid rgba(255, 0, 221, 0.541);}
-
-/* =============================================
-   PROYECTOS — CARRUSEL
-   ============================================= */
-.carousel{position:relative;outline:none;}
-.carousel:focus-visible{box-shadow:0 0 0 2px rgba(255,203,5,0.5);}
-.car-viewport{position:relative;overflow:hidden;padding:3px 3px 6px;}
-.car-viewport::after{
-  content:'';position:absolute;inset:0;pointer-events:none;z-index:2;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,0.16) 0,rgba(0,0,0,0.16) 1px,transparent 1px,transparent 3px);
-  opacity:.45;
-}
-.car-track{display:flex;transition:transform .55s cubic-bezier(.85,.02,.12,1);will-change:transform;}
-.car-slide{min-width:100%;padding:5px 6px;display:flex;}
-.car-bar{
-  display:flex;align-items:center;justify-content:center;gap:14px;
-  margin-top:22px;flex-wrap:wrap;
-}
-.car-btn{
-  width:40px;height:40px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
-  background:var(--panel);border:2px solid var(--border);color:var(--yellow);
-  cursor:pointer;transition:all .15s;padding:0;
-}
-.car-btn:hover{border-color:var(--yellow);background:rgba(255,203,5,0.1);transform:translateY(-2px);}
-.car-btn .ic{width:15px;height:15px;}
-.car-dots{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;}
-.dot{
-  width:11px;height:11px;padding:0;cursor:pointer;transition:all .2s;
-  background:var(--border);border:1px solid var(--border2);
-}
-.dot:hover{border-color:var(--yellow);}
-.dot.on{background:var(--yellow);border-color:var(--yellow);box-shadow:0 0 9px rgba(255,203,5,0.6);}
-.car-count{
-  font-family:var(--tech);font-size:12px;color:var(--mono);
-  letter-spacing:2px;min-width:66px;text-align:center;
-}
-/* En pantallas angostas: flechas + contador en una sola fila, puntos aparte */
-@media(max-width:680px){
-  .car-bar{gap:14px 12px;}
-  .car-btn[data-prev]{order:1;}
-  .car-count{order:2;flex:1 1 auto;min-width:0;}
-  .car-btn[data-next]{order:3;}
-  .car-dots{order:4;flex:0 0 100%;gap:8px;}
-  .dot{width:10px;height:10px;}
-}
-
-.proj-card{
-  background:var(--panel);border:1px solid var(--border);
-  padding:28px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;
-  text-decoration:none;color:inherit;display:block;width:100%;
-}
-.proj-card::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--red),var(--yellow));
-  transform:scaleX(0);transition:transform .3s;transform-origin:left;
-}
-.proj-card:hover::after{transform:scaleX(1);}
-.proj-card:hover{
-  border-color:var(--yellow);transform:translate(-2px,-4px);
-  box-shadow:4px 6px 0 rgba(204,0,0,0.35);background:var(--panel2);
-}
-.proj-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:10px;}
-.proj-num{font-family:var(--tech);font-size:15px;color:var(--red2);}
-.proj-badge{
-  font-family:var(--pixel);font-size:8px;padding:4px 10px;
-  background:rgba(0,201,110,0.15);color:var(--green);border:1px solid rgba(0,201,110,0.4);
-  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
-}
-.proj-badge .ic{width:9px;height:9px;}
-.proj-badge.wip{background:rgba(255,203,5,0.1);color:var(--yellow);border-color:rgba(255,203,5,0.3);}
-.proj-icon-wrap{margin-bottom:14px;display:flex;align-items:center;gap:12px;}
-.proj-icon-wrap img{
-  width:56px;height:56px;object-fit:contain;border-radius:8px;flex-shrink:0;
-}
-.proj-icon-wrap .plate{
-  background:#f4f4ff;padding:7px;border:1px solid var(--border2);border-radius:8px;
-}
-.proj-icon-fallback{
-  width:56px;height:56px;background:var(--panel2);border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;border-radius:8px;
-  color:var(--yellow);flex-shrink:0;
-}
-.proj-icon-fallback .ic{width:28px;height:28px;}
-.proj-title{
-  font-family:var(--pixel);font-size:10px;color:var(--yellow);
-  margin-bottom:12px;line-height:1.8;
-}
-.proj-desc{
-  font-family:var(--body);font-size:14px;color:var(--mono);
-  line-height:1.75;margin-bottom:18px;
-}
-.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
-.proj-tag{
-  font-family:var(--tech);font-size:9px;
-  background:rgba(59,76,202,0.25);color:#9ab0ff;
-  border:1px solid rgba(108,132,240,0.4);padding:3px 9px;
-}
-.proj-link{
-  font-family:var(--pixel);font-size:8px;color:var(--blue2);
-  display:inline-flex;align-items:center;gap:6px;
-  border-bottom:1px solid rgba(108,132,240,0.3);padding-bottom:2px;
-}
-.proj-link .ic{width:10px;height:10px;}
-@media(max-width:680px){
-  .proj-card{padding:22px;}
-  .car-viewport{padding:0;}
-}
-
-/* =============================================
-   CONTACTO
-   ============================================= */
-.contact-box{
-  background:var(--panel);
-  border-top:3px solid var(--yellow);border-bottom:3px solid var(--yellow);
-  padding:52px 40px;text-align:center;position:relative;overflow:hidden;
-}
-.contact-box::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(59,76,202,0.08) 0%,transparent 70%);
-  pointer-events:none;
-}
-.ct-title{font-family:var(--pixel);font-size:13px;color:var(--yellow);line-height:1.9;margin-bottom:10px;}
-.ct-sub{font-family:var(--body);font-size:19px;color:var(--mono);font-weight:600;letter-spacing:2px;margin-bottom:36px;}
-.ct-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
-
-/* =============================================
-   FOOTER
-   ============================================= */
-footer{
-  border-top:1px solid var(--border);padding-top:28px;margin-top:52px;
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
-}
-.ft{font-family:var(--tech);font-size:10px;color:rgba(255,255,255,0.25);line-height:1.9;letter-spacing:1px;}
-.balls{display:flex;gap:8px;align-items:center;}
-.ball{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,203,5,0.4);}
-.ball:nth-child(1){background:linear-gradient(180deg,var(--red) 50%,#111 50%);}
-.ball:nth-child(2){background:linear-gradient(180deg,var(--blue) 50%,#111 50%);}
-.ball:nth-child(3){background:linear-gradient(180deg,#666 50%,#111 50%);}
-
-/* =============================================
-   REVEAL ANIMATION
-   ============================================= */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
-.reveal.on{opacity:1;transform:none;}
-
-/* =============================================
-   RESPONSIVE
-   ============================================= */
-@media(max-width:680px){
-  .hero{grid-template-columns:1fr;gap:32px;margin-bottom:60px;}
-  .tcard{width:100%;max-width:360px;margin:0 auto;}
-  .avatar{height:200px;}
-  .tcard-body{padding:14px 16px;}
-  .trow{flex-wrap:wrap;gap:2px 8px;}
-  .tlabel{font-size:9px;}
-  .tval{font-size:13px;}
-  .tcard-id{font-size:10px;padding:10px 16px;letter-spacing:1px;}
-  .hero-name{font-size:12px;}
-  .contact-box{padding:32px 20px;}
-  .ct-title{font-size:9px;}
-  .skill-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));}
-}
-</style>
+</script>
 </head>
 <body>
 
-<!-- SPRITE DE ICONOS SVG: reemplaza a todos los emojis/símbolos del sitio -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
-  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></symbol>
-  <symbol id="i-target" viewBox="0 0 16 16"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 3.2A3.8 3.8 0 1111.8 8 3.8 3.8 0 018 4.2z"/><path d="M8 6.3A1.7 1.7 0 109.7 8 1.7 1.7 0 008 6.3z"/></symbol>
-  <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 .9l2 4.2 4.6.6-3.3 3.2.8 4.6L8 11.4 3.9 13.5l.8-4.6L1.4 5.7 6 5.1z"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 16 16"><path d="M8 0l1.5 6.5L16 8l-6.5 1.5L8 16l-1.5-6.5L0 8l6.5-1.5z"/></symbol>
-  <symbol id="i-external" viewBox="0 0 16 16"><path d="M1.5 4h4v2h-2v6h6v-2h2v4h-10z"/><path d="M8 2h6v6h-2V5.4L6.6 10.8 5.2 9.4 10.6 4H8z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 16 16"><path d="M1 3h14v10H1V3zm1.6 1.6v.8l5.4 3.6 5.4-3.6v-.8H2.6zM2.6 7.2v4.2h10.8V7.2L8 10.8z"/></symbol>
-  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0024 12.5C24 5.87 18.63.5 12 .5z"/></symbol>
-  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.03-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4V9z"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M3 1h6l4 4v10H3V1z"/><path d="M9 1.6V5.4h3.4z" fill="#1a1a35"/><path d="M5 7.5h6v1.5H5zm0 3h6V12H5z" fill="#1a1a35"/></symbol>
-  <symbol id="i-school" viewBox="0 0 16 16"><path d="M1 4.2L8 1l7 3.2-7 3.2z"/><path d="M3 7v4.4h3.2V7zm6.8 0v4.4H13V7z"/><path d="M6.4 10.2h3.2V15H6.4z"/></symbol>
-  <symbol id="i-code" viewBox="0 0 16 16"><path d="M5.4 2.4L0 8l5.4 5.6 1.3-1.3L2.6 8l3.9-4.3zM10.6 2.4L9.3 3.7 13.4 8l-4.1 4.3 1.3 1.3L16 8z"/></symbol>
-  <symbol id="i-chev-l" viewBox="0 0 16 16"><path d="M9.6 1.6L3.2 8l6.4 6.4 1.3-1.3L5.8 8l5.1-5.1z"/></symbol>
-  <symbol id="i-chev-r" viewBox="0 0 16 16"><path d="M6.4 1.6L12.8 8l-6.4 6.4-1.3-1.3L10.2 8 5.1 2.9z"/></symbol>
-  <symbol id="i-user" viewBox="0 0 16 16"><path d="M8 1.6a3.4 3.4 0 110 6.8 3.4 3.4 0 010-6.8z"/><path d="M8 9.4c3.4 0 6.2 1.9 6.2 4.3V15H1.8v-1.3c0-2.4 2.8-4.3 6.2-4.3z"/></symbol>
-</svg>
+<a class="salto" href="#habilidades">Saltar el combate e ir a habilidades</a>
 
-<div class="wrap">
+<!-- ==================== BARRA Y MENÚ ==================== -->
+<header class="barra">
+  <a class="marca" href="#inicio">
+    <img src="assets/img/favicon-64.png" alt="" width="32" height="32">
+    Laineess
+  </a>
+  <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
 
-<!-- ==================== NAV ==================== -->
-<nav>
-  <div class="logo">
-    <div class="pb"></div>
-    <div class="logo-text">CARLOS G.L.<br>PORTFOLIO</div>
-  </div>
-  <div class="nav-links">
-    <a href="#about">SOBRE MÍ</a>
-    <a href="#skills">SKILLS</a>
-    <a href="#projects">PROYECTOS</a>
-    <a href="#contact">CONTACTO</a>
-  </div>
-</nav>
+<main>
 
-<!-- ==================== HERO ==================== -->
-<section class="hero">
-  <div>
-    <div class="hero-badge"><span class="badge-dot"></span> DISPONIBLE PARA PROYECTOS</div>
-    <h1 class="hero-name">CARLOS<br>GONZÁLEZ<br>LAINES</h1>
-    <p class="hero-role">Ingeniero de Software · IA · Desarrollo web</p>
-    <p class="hero-desc">
-      <strong>Ingeniero de Software</strong> enfocado en
-      <strong>Inteligencia Artificial</strong> y desarrollo web.
-      Construyo soluciones que conectan código con el futuro.
-    </p>
-    <div class="hero-btns">
-      <a class="btn-r" href="#projects"><svg class="ic"><use href="#i-play"/></svg>PROYECTOS</a>
-      <a class="btn-o" href="#contact"><svg class="ic"><use href="#i-target"/></svg>CONTACTO</a>
+<!-- ==================== INICIO + PROYECTOS (mismo escenario) ==================== -->
+<div class="mundo" id="mundo">
+
+  <section class="inicio" id="inicio">
+    <div class="inicio-texto">
+      <h1>Carlos González Laines</h1>
+      <div class="ventana saludo-inicial">
+        <p class="rol">Ingeniero de software enfocado en backend, web, cloud e IA</p>
+        <p class="lema">Diseño la arquitectura, las APIs y los datos de un sistema, construyo su parte web y lo llevo a la nube. Integro inteligencia artificial donde de verdad ayuda y cuido que el código sea claro, escalable y fácil de mantener.</p>
+        <p class="disponible"><span></span>Disponible para proyectos</p>
+      </div>
+      <p class="acciones">
+        <a class="boton principal" href="#proyectos">Ver proyectos</a>
+        <a class="boton" href="#contacto">Contactar</a>
+      </p>
     </div>
-  </div>
+    <p class="baja" id="baja" aria-hidden="true">Baja para combatir</p>
+    <!-- solo se ve en la versión sin animación; en el combate la mascota se dibuja en el canvas -->
+    <img class="saludo posando" src="assets/img/criaturas/lagarto-frente.png" alt="Laineess, el lagarto rapero del portafolio, posa frente al volcán" width="96" height="99">
+  </section>
 
-  <!-- TRAINER CARD -->
-  <div class="tcard">
-    <div class="tcard-top">
+  <section class="escena" id="escena" aria-labelledby="titulo-proyectos">
+    <canvas id="lienzo" aria-hidden="true"></canvas>
+
+    <span class="ancla" id="proyectos"></span>
+    <h2 class="letrero" id="titulo-proyectos">Proyectos</h2>
+
+    <!--
+      CADA PROYECTO ES UN COMBATE. Para agregar uno, copia un <li> completo y cambia:
+        data-sprite    archivo en assets/img/criaturas/ (sin .png)
+        data-enemigo   nombre del rival          data-tipo  tipo de problema        data-nivel  nivel
+        data-intro     frase cuando aparece      data-fin   frase cuando cae
+        data-ataque1 / data-ataque2   nombre|efecto|remate
+        data-contra    (opcional) contraataque del rival: nombre|qué le pasa a Laineess
+      Efectos: casillas, ventana, papeles, monedas, flash, etiquetas, pintura, haz, ola, orbita, rayo, espiral, letras, iman
+    -->
+    <ol class="fichas" id="fichas">
+
+      <li class="ficha" id="la-5ta-avenida"
+          data-sprite="calendarana" data-enemigo="Calendaraña" data-tipo="Agenda" data-nivel="5"
+          data-intro="¡Calendaraña salvaje! Enreda todas las citas."
+          data-ataque1="Agenda en línea|casillas|¡Ni una cita encimada!"
+          data-ataque2="Panel de citas|ventana|¡Todo bajo control!"
+          data-fin="¡Calendaraña cayó! La 5ta Avenida está en producción.">
+        <article>
+          <header>
+            <span class="placa"><img src="assets/img/logos/la5taavenida.png" alt="" loading="lazy"></span>
+            <h3>La 5ta Avenida</h3>
+            <p class="estado vivo">En producción</p>
+          </header>
+          <p class="texto">Sitio web y sistema de gestión de citas para el salón de belleza La 5ta Avenida: landing con servicios, precios, promociones y horarios, agenda de citas en línea para el cliente y panel de administración de citas y clientes.</p>
+          <ul class="etiquetas"><li>Sitio web</li><li>Gestión de citas</li></ul>
+          <a class="boton principal" href="https://la5taavenida.online" target="_blank" rel="noopener">Visitar la5taavenida.online</a>
+        </article>
+      </li>
+
+      <li class="ficha" id="pretty-faces"
+          data-sprite="cienticket" data-enemigo="Cienticket" data-tipo="Papel" data-nivel="10"
+          data-intro="¡Cienticket salvaje! Deja recibos por todos lados."
+          data-ataque1="Panel admin|ventana|¡Servicios y clientes en un solo lugar!"
+          data-contra="Fila larga|Laineess perdió un poco la paciencia."
+          data-ataque2="Tickets y recibos|papeles|¡Impresos y en orden!"
+          data-fin="¡Cienticket cayó! Pretty Face's está en producción.">
+        <article>
+          <header>
+            <span class="placa"><img src="assets/img/logos/prettyfaces.jpg" alt="" loading="lazy"></span>
+            <h3>Pretty Face's Beauty Center</h3>
+            <p class="estado vivo">En producción</p>
+          </header>
+          <p class="texto">Sistema de gestión completo para un centro de estética en salud capilar, cuidado de la piel y mejoramiento estético: sitio público, panel de administración de servicios y clientes, y emisión de tickets y recibos.</p>
+          <ul class="etiquetas"><li>Sitio web</li><li>Panel admin</li><li>SPA</li></ul>
+          <a class="boton principal" href="https://prettyfacesbeautycenter.com" target="_blank" rel="noopener">Visitar prettyfacesbeautycenter.com</a>
+        </article>
+      </li>
+
+      <li class="ficha" id="burger-grill-corner"
+          data-sprite="menucielago" data-enemigo="Menuciélago" data-tipo="Tinta" data-nivel="15"
+          data-intro="¡Menuciélago salvaje! Tacha los precios del menú."
+          data-ataque1="Menú con precios|monedas|¡Se lee hasta en la terraza!"
+          data-ataque2="Galería|flash|¡Abrió el apetito!"
+          data-fin="¡Menuciélago cayó! Burger Grill Corner está en producción.">
+        <article>
+          <header>
+            <span class="placa"><img src="assets/img/logos/burguergrill.png" alt="" loading="lazy"></span>
+            <h3>Burger Grill Corner</h3>
+            <p class="estado vivo">En producción</p>
+          </header>
+          <p class="texto">Sitio web en producción para un restaurante de hamburguesas y parrilla: menú con precios e imágenes de cada platillo, especiales de la casa, sección de terraza, galería del lugar y contacto directo.</p>
+          <ul class="etiquetas"><li>Sitio web</li><li>Menú</li><li>Restaurante</li></ul>
+          <a class="boton principal" href="https://www.burguergrillcorner.com" target="_blank" rel="noopener">Visitar burguergrillcorner.com</a>
+        </article>
+      </li>
+
+      <li class="ficha" id="instituto-kambes"
+          data-sprite="desconectopo" data-enemigo="Desconectopo" data-tipo="Sin señal" data-nivel="20"
+          data-intro="¡Desconectopo salvaje! Nadie lo encuentra en internet."
+          data-ataque1="HTML|etiquetas|¡Estructura sólida!"
+          data-contra="Error 404|Laineess se perdió un momento."
+          data-ataque2="CSS|pintura|¡Qué buen estilo!"
+          data-fin="¡Desconectopo cayó! Instituto Kambes ya está en línea.">
+        <article>
+          <header>
+            <span class="placa"><img src="assets/img/logos/kambes.jpg" alt="" loading="lazy"></span>
+            <h3>Instituto Kambes</h3>
+            <p class="estado vivo">En producción</p>
+          </header>
+          <p class="texto">Sitio web institucional en producción para el Instituto Kambes. Plataforma educativa con información académica, oferta de programas y presencia digital completa para la institución.</p>
+          <ul class="etiquetas"><li>HTML</li><li>CSS</li><li>Web</li></ul>
+          <a class="boton principal" href="https://institutokambes.com" target="_blank" rel="noopener">Visitar institutokambes.com</a>
+        </article>
+      </li>
+
+      <li class="ficha" id="liceo-tecnologico"
+          data-sprite="papeleon" data-enemigo="Papeleón" data-tipo="Trámite" data-nivel="25"
+          data-intro="¡Papeleón salvaje! Ruge entre boletas y recibos."
+          data-ataque1="Django|haz|¡Migraciones aplicadas!"
+          data-ataque2="MySQL|ola|¡Consulta certera!"
+          data-fin="¡Papeleón cayó! Liceo Tecnológico está en producción.">
+        <article>
+          <header>
+            <span class="placa"><img src="assets/img/logos/liceo.png" alt="" loading="lazy"></span>
+            <h3>Liceo Tecnológico</h3>
+            <p class="estado vivo">En producción</p>
+          </header>
+          <p class="texto">Portal de control escolar para una institución educativa privada que ofrece preparatoria acelerada y cursos de regularización en línea. Incluye acceso institucional por correo y contraseña, gestión académica, reportes en PDF y pagos con MercadoPago.</p>
+          <ul class="etiquetas"><li>Django</li><li>MySQL</li><li>Portal escolar</li></ul>
+          <a class="boton principal" href="https://liseoportal.com" target="_blank" rel="noopener">Visitar liseoportal.com</a>
+        </article>
+      </li>
+
+      <li class="ficha" id="trackpool"
+          data-sprite="pulpostula" data-enemigo="Pulpostula" data-tipo="Talento" data-nivel="30"
+          data-intro="¡Pulpostula salvaje! Un currículum en cada brazo."
+          data-ataque1="React|orbita|¡Se volvió a renderizar!"
+          data-contra="Ocho entrevistas|Laineess perdió el ritmo."
+          data-ataque2="FastAPI|rayo|¡Respuesta 200!"
+          data-fin="¡Pulpostula cayó! Trackpool quedó como prueba de concepto.">
+        <article>
+          <header>
+            <span class="placa"><img src="assets/img/logos/trackpool.png" alt="" loading="lazy"></span>
+            <h3>Trackpool, atracción de talento</h3>
+            <p class="estado prueba">Prueba de concepto</p>
+          </header>
+          <p class="texto">PoC del proceso de Atracción de Talento de El Puerto de Liverpool: de la requisición de una vacante hasta la carta de oferta, con semáforo de evaluación, entrevistas por checklist, historial auditable y notificaciones en cada etapa. SPA en React con API REST en FastAPI.</p>
+          <ul class="etiquetas"><li>React</li><li>FastAPI</li><li>API REST</li></ul>
+          <a class="boton principal" href="http://18.116.27.200/login" target="_blank" rel="noopener">Abrir la demo</a>
+        </article>
+      </li>
+
+      <li class="ficha" id="constancias"
+          data-sprite="sellosaurio" data-enemigo="Sellosaurio" data-tipo="Trámite" data-nivel="35"
+          data-intro="¡Sellosaurio salvaje! Pide las constancias una por una."
+          data-ataque1="Python|espiral|¡Sangría perfecta!"
+          data-ataque2="NLP|letras|¡Entendió todo el texto!"
+          data-fin="¡Sellosaurio cayó! Las constancias se llenan solas.">
+        <article>
+          <header>
+            <span class="placa"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#3f7fe0" d="M3 1h6l4 4v10H3z"/><path fill="#cfe0ff" d="M9 1v4h4z"/><path fill="#fff" d="M5 7h6v1H5zm0 2h6v1H5zm0 2h4v1H5z"/></svg></span>
+            <h3>Autocompletado de constancias</h3>
+            <p class="estado codigo">Programa de apoyo</p>
+          </header>
+          <p class="texto">Programa de apoyo para control escolar de la UAEMex que auto-rellena constancias de alumnos usando procesamiento de texto con Python. Automatiza tareas administrativas repetitivas.</p>
+          <ul class="etiquetas"><li>Python</li><li>NLP</li><li>Automatización</li></ul>
+          <!-- El repositorio no es público (da error 404). Cuando lo publiques, cambia la línea de abajo por:
+          <a class="boton principal" href="https://github.com/Laineess/Autocompletado_De_Constancias" target="_blank" rel="noopener">Ver en GitHub</a> -->
+          <a class="boton principal" href="#contacto">Pedir el código</a>
+        </article>
+      </li>
+
+      <li class="ficha" id="control-kambes"
+          data-sprite="archivoraz" data-enemigo="Archivoraz" data-tipo="Jefe final" data-nivel="40"
+          data-intro="¡Archivoraz, el jefe final! Se traga todos los expedientes."
+          data-ataque1="Gestión académica|casillas|¡Cada materia en su lugar!"
+          data-contra="Formato extraviado|Laineess volvió a hacer la fila."
+          data-ataque2="Control central|iman|¡Todo en un solo sistema!"
+          data-fin="¡Archivoraz, el jefe final, cayó! Valle despejado.">
+        <article>
+          <header>
+            <span class="placa"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#c9402f" d="M8 1l7 4H1z"/><path fill="#f0c08a" d="M2 5h12v9H2z"/><path fill="#7a3a2a" d="M7 10h2v4H7z"/><path fill="#5bb9d3" d="M4 7h2v2H4zm6 0h2v2h-2z"/></svg></span>
+            <h3>Control Kambes</h3>
+            <p class="estado codigo">Portal escolar</p>
+          </header>
+          <p class="texto">Portal de control escolar diseñado para universidades particulares. Sistema de gestión académica que centraliza el control administrativo y escolar de la institución.</p>
+          <ul class="etiquetas"><li>Web</li><li>Gestión</li><li>Educación</li></ul>
+          <!-- Cuando el repositorio ya no tenga el .env ni las listas de alumnos, cambia la línea de abajo por:
+          <a class="boton principal" href="https://github.com/Laineess/ControlKambes" target="_blank" rel="noopener">Ver en GitHub</a> -->
+          <a class="boton principal" href="#contacto">Pedir el código</a>
+        </article>
+      </li>
+    </ol>
+
+    <!-- Marcadores del combate. El nombre de la mascota es el de id="a-nombre"; también aparece en los data-contra -->
+    <div class="hud" id="hud">
+      <div class="marcador rival" id="m-rival" aria-hidden="true">
+        <p><b id="r-nombre">Calendaraña</b><span id="r-nivel">Nv. 5</span></p>
+        <p class="tipo">Tipo <span id="r-tipo">Agenda</span></p>
+        <div class="vida"><i id="r-vida"></i></div>
+      </div>
+      <div class="marcador propio" id="m-propio" aria-hidden="true">
+        <p><b id="a-nombre">Laineess</b><span>Nv. 26</span></p>
+        <div class="vida"><i id="a-vida"></i></div>
+        <div class="avance" id="avance"></div>
+        <p class="cuenta"><span id="cuenta">0</span> de 8 proyectos</p>
+      </div>
+      <div class="consola" id="consola">
+        <p class="dialogo" id="dialogo" aria-hidden="true"></p>
+        <div class="ordenes">
+          <button type="button" id="b-atacar" class="boton principal" title="Pasar al siguiente turno">Atacar</button>
+          <button type="button" id="b-lista" class="boton" title="Ver los 8 proyectos en una lista">Ver lista</button>
+          <button type="button" id="b-huir" class="boton" title="Saltar a Habilidades" aria-label="Huir: saltar el combate e ir a habilidades">Huir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== DE LA NOCHE AL AMANECER ==================== -->
+<div class="cielo" id="cielo">
+
+  <section class="banda habilidades" id="habilidades" aria-labelledby="titulo-habilidades">
+    <h2 id="titulo-habilidades">Habilidades</h2>
+    <p class="bajada">Los movimientos que ya domino, ordenados por tipo.</p>
+
+    <div class="ventana movimientos">
+      <div class="fila lenguaje">
+        <h3>Lenguajes</h3>
+        <ul>
+          <li><img src="assets/img/skills/java.svg" alt="">Java</li>
+          <li><img src="assets/img/skills/python.svg" alt="">Python</li>
+          <li><img src="assets/img/skills/javascript.svg" alt="">JavaScript</li>
+          <li><img src="assets/img/skills/html5.svg" alt="">HTML</li>
+          <li><img src="assets/img/skills/css3.svg" alt="">CSS</li>
+        </ul>
+      </div>
+      <div class="fila marco">
+        <h3>Frameworks y entornos</h3>
+        <ul>
+          <li><img src="assets/img/skills/spring.svg" alt="">Spring</li>
+          <li><img src="assets/img/skills/react.svg" alt="">React</li>
+          <li><img src="assets/img/skills/nodejs.svg" alt="">Node.js</li>
+        </ul>
+      </div>
+      <div class="fila datos">
+        <h3>Datos</h3>
+        <ul>
+          <li><img src="assets/img/skills/mongodb.svg" alt="">MongoDB</li>
+          <li><img src="assets/img/skills/mysql.svg" alt="">SQL</li>
+        </ul>
+      </div>
+      <div class="fila nube">
+        <h3>Nube y herramientas</h3>
+        <ul>
+          <li><img src="assets/img/skills/aws.svg" alt="">AWS</li>
+          <li><img src="assets/img/skills/linux.webp" alt="">Linux</li>
+          <li><img src="assets/img/skills/git.svg" alt="">Git</li>
+          <li><img src="assets/img/skills/github.svg" alt="">GitHub</li>
+        </ul>
+      </div>
+      <div class="fila ia">
+        <h3>IA</h3>
+        <ul>
+          <li><img src="assets/img/skills/claude-code.svg" alt="">Claude Code</li>
+          <li><img src="assets/img/skills/gemini.svg" alt="">Gemini</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda sobre-mi" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+    <h2 id="titulo-sobre-mi">Sobre mí</h2>
+    <div class="ventana credencial">
       <!-- Para cambiar tu foto: reemplaza assets/img/yo-480.webp y yo-480.jpg -->
-      <div class="avatar">
-        <svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>
-        <picture>
-          <source srcset="assets/img/yo-480.webp" type="image/webp">
-          <img src="assets/img/yo-480.jpg" alt="Foto de Carlos González Laines" width="480" height="480">
-        </picture>
+      <picture class="foto">
+        <source srcset="assets/img/yo-480.webp" type="image/webp">
+        <img src="assets/img/yo-480.jpg" alt="Foto de Carlos González Laines" width="480" height="480" loading="lazy">
+      </picture>
+      <div class="datos-ficha">
+        <p class="alias">Laineess</p>
+        <dl>
+          <div><dt>Ubicación</dt><dd>Toluca, México</dd></div>
+          <div><dt>Especialidad</dt><dd>Backend, web, cloud e IA</dd></div>
+          <div><dt>Nivel</dt><dd>Avanzado</dd></div>
+          <div><dt>Entrenador</dt><dd>Nv. 150, ID CGL-001</dd></div>
+        </dl>
       </div>
-      <div class="tcard-name">LAINEESS</div>
+      <dl class="poderes">
+        <div style="--v:92"><dt>Código</dt><dd>92</dd></div>
+        <div style="--v:90"><dt>IA</dt><dd>90</dd></div>
+        <div style="--v:85"><dt>Automatización</dt><dd>85</dd></div>
+        <div style="--v:78"><dt>Datos</dt><dd>78</dd></div>
+      </dl>
+      <p class="historia">Soy Carlos González Laines, ingeniero de software con pasión por el backend, el desarrollo web, la nube y la inteligencia artificial. Me especializo en construir soluciones tecnológicas que combinan programación tradicional con herramientas modernas de IA. Siempre estoy explorando nuevas tecnologías para resolver problemas del mundo real de forma más eficiente, inteligente y escalable.</p>
     </div>
-    <div class="tcard-body">
-      <div class="trow"><span class="tlabel">UBICACIÓN</span><span class="tval">Toluca, MX</span></div>
-      <div class="trow"><span class="tlabel">ESPECIALIDAD</span><span class="tval">Backend &amp; Desarrollo web</span></div>
-      <div class="trow"><span class="tlabel">NIVEL</span><span class="tval"><svg class="ic"><use href="#i-star"/></svg>AVANZADO</span></div>
-      <div class="divider"></div>
-      <div class="stat-row">
-        <span class="sname">CÓDIGO</span>
-        <div class="sbar"><div class="sfill" style="width:92%;background:var(--blue2)"></div></div>
-        <span class="snum">92</span>
+
+    <!-- Formación: cada renglón es un tema. Para agregar un curso, copia un <li> -->
+    <div class="ventana formacion" id="formacion">
+      <h3>Formación</h3>
+      <div class="fila uni">
+        <h4>Carrera</h4>
+        <ul><li><b>Ingeniería en Software</b> Universidad Autónoma del Estado de México, de agosto de 2022 a agosto de 2027</li></ul>
       </div>
-      <div class="stat-row">
-        <span class="sname">IA</span>
-        <div class="sbar"><div class="sfill" style="width:89%;background:var(--yellow)"></div></div>
-        <span class="snum">90</span>
+      <div class="fila mongo">
+        <h4>Insignias de MongoDB</h4>
+        <ul class="medallas">
+          <li><a href="https://learn.mongodb.com/courses/schema-design-optimization" target="_blank" rel="noopener">Schema Design Optimization</a></li>
+          <li><a href="https://learn.mongodb.com/courses/schema-design-patterns-and-antipatterns" target="_blank" rel="noopener">Schema Design Patterns and Anti-patterns</a></li>
+          <li><a href="https://learn.mongodb.com/courses/advanced-schema-patterns-and-antipatterns" target="_blank" rel="noopener">Advanced Schema Design Patterns and Anti-patterns</a></li>
+        </ul>
       </div>
-      <div class="stat-row">
-        <span class="sname">AUTOM.</span>
-        <div class="sbar"><div class="sfill" style="width:85%;background:var(--green)"></div></div>
-        <span class="snum">85</span>
-      </div>
-      <div class="stat-row">
-        <span class="sname">DATOS</span>
-        <div class="sbar"><div class="sfill" style="width:78%;background:var(--red2)"></div></div>
-        <span class="snum">78</span>
-      </div>
-    </div>
-    <div class="tcard-id">ID #CGL·001 · TRAINER LVL 150</div>
-  </div>
-</section>
-
-<!-- ==================== ABOUT ==================== -->
-<section class="section reveal" id="about">
-  <div class="sec-head">
-    <div class="sec-n">01</div>
-    <h2 class="sec-t">SOBRE MÍ</h2>
-    <div class="sec-line"></div>
-  </div>
-  <div class="about-box">
-    <p class="dialogue">
-      Soy <em>Carlos González Laines</em>, ingeniero de software con pasión por la
-      <em>Inteligencia Artificial</em> y el <em>desarrollo web</em>.
-      Me especializo en construir soluciones tecnológicas que combinan programación
-      tradicional con herramientas modernas de IA. Siempre estoy explorando
-      nuevas tecnologías para resolver problemas del mundo real de forma más eficiente,
-      inteligente y escalable.<span class="cursor"></span>
-    </p>
-  </div>
-</section>
-
-<!-- ==================== SKILLS ==================== -->
-<section class="section reveal" id="skills">
-  <div class="sec-head">
-    <div class="sec-n">02</div>
-    <h2 class="sec-t">HABILIDADES</h2>
-    <div class="sec-line"></div>
-  </div>
-
-  <!-- Leyenda de tipos -->
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:center;">
-    <span style="font-family:var(--tech);font-size:11px;color:var(--mono);letter-spacing:1px;">TIPO:</span>
-    <span style="font-family:var(--tech);font-size:11px;padding:3px 10px;background:rgba(59,76,202,0.2);color:#9ab0ff;border:1px solid rgba(108,132,240,0.4);">LENGUAJE</span>
-    <span style="font-family:var(--tech);font-size:11px;padding:3px 10px;background:rgba(255,203,5,0.12);color:var(--yellow);border:1px solid rgba(255,203,5,0.35);">IA</span>
-    <span style="font-family:var(--tech);font-size:11px;padding:3px 10px;background:rgba(0,201,110,0.12);color:var(--green);border:1px solid rgba(0,201,110,0.35);">HERRAMIENTA</span>
-    <span style="font-family:var(--tech);font-size:11px;padding:3px 10px;background:rgba(255,51,51,0.12);color:#ff8888;border:1px solid rgba(255,51,51,0.35);">DATOS</span>
-    <span style="font-family:var(--tech);font-size:11px;padding:3px 10px;background:rgba(215, 29, 252, 0.356);color:#c8ff00;border:1px solid rgba(255, 0, 212, 0.623);">OS</span>
-  </div>
-
-  <div class="skill-grid">
-
-    <!-- LENGUAJES -->
-    <div class="sk sl">
-      <div class="sk-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"></div>
-      <div class="sk-name">PYTHON</div><span class="sk-tag">LENGUAJE</span>
-    </div>
-    <div class="sk sl">
-      <div class="sk-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js"></div>
-      <div class="sk-name xs">NODE.JS</div><span class="sk-tag">LENGUAJE</span>
-    </div>
-    <div class="sk sl">
-      <div class="sk-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"></div>
-      <div class="sk-name">HTML</div><span class="sk-tag">LENGUAJE</span>
-    </div>
-    <div class="sk sl">
-      <div class="sk-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"></div>
-      <div class="sk-name">CSS</div><span class="sk-tag">LENGUAJE</span>
-    </div>
-    <div class="sk sl">
-      <div class="sk-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"></div>
-      <div class="sk-name xs">JAVASCRIPT</div><span class="sk-tag">LENGUAJE</span>
-    </div>
-
-    <!-- DATOS -->
-    <div class="sk sd">
-      <div class="sk-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL"></div>
-      <div class="sk-name">SQL</div><span class="sk-tag">DATOS</span>
-    </div>
-    <div class="sk so">
-      <div class="sk-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux"></div>
-      <div class="sk-name">Linux</div><span class="sk-tag">OS</span>
-    </div>
-    <div class="sk sd">
-      <!-- Microsoft Excel (simple-icons) -->
-      <div class="sk-logo">
-        <svg viewBox="0 0 24 24" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
-          <path fill="#217346" d="M23 1.5q.41 0 .7.3q.3.29.3.7v19q0 .41-.3.7q-.29.3-.7.3H7q-.41 0-.7-.3q-.3-.29-.3-.7V18H1q-.41 0-.7-.3q-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h5V2.5q0-.41.3-.7q.29-.3.7-.3zM6 13.28l1.42 2.66h2.14l-2.38-3.87l2.34-3.8H7.46l-1.3 2.4l-.05.08l-.04.09l-.64-1.28l-.66-1.29H2.59l2.27 3.82l-2.48 3.85h2.16zM14.25 21v-3H7.5v3zm0-4.5v-3.75H12v3.75zm0-5.25V7.5H12v3.75zm0-5.25V3H7.5v3zm8.25 15v-3h-6.75v3zm0-4.5v-3.75h-6.75v3.75zm0-5.25V7.5h-6.75v3.75zm0-5.25V3h-6.75v3Z"/>
-        </svg>
-      </div>
-      <div class="sk-name">EXCEL</div><span class="sk-tag">DATOS</span>
-    </div>
-
-    <!-- IA -->
-    <div class="sk sa">
-      <!-- Claude / Anthropic (iconify logos) -->
-      <div class="sk-logo">
-        <svg viewBox="0 0 256 257" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
-          <path fill="#D97757" d="m50.228 170.321l50.357-28.257l.843-2.463l-.843-1.361h-2.462l-8.426-.518l-28.775-.778l-24.952-1.037l-24.175-1.296l-6.092-1.297L0 125.796l.583-3.759l5.12-3.434l7.324.648l16.202 1.101l24.304 1.685l17.629 1.037l26.118 2.722h4.148l.583-1.685l-1.426-1.037l-1.101-1.037l-25.147-17.045l-27.22-18.017l-14.258-10.37l-7.713-5.25l-3.888-4.925l-1.685-10.758l7-7.713l9.397.649l2.398.648l9.527 7.323l20.35 15.75L94.817 91.9l3.889 3.24l1.555-1.102l.195-.777l-1.75-2.917l-14.453-26.118l-15.425-26.572l-6.87-11.018l-1.814-6.61c-.648-2.723-1.102-4.991-1.102-7.778l7.972-10.823L71.42 0l10.63 1.426l4.472 3.888l6.61 15.101l10.694 23.786l16.591 32.34l4.861 9.592l2.592 8.879l.973 2.722h1.685v-1.556l1.36-18.211l2.528-22.36l2.463-28.776l.843-8.1l4.018-9.722l7.971-5.25l6.222 2.981l5.12 7.324l-.713 4.73l-3.046 19.768l-5.962 30.98l-3.889 20.739h2.268l2.593-2.593l10.499-13.934l17.628-22.036l7.778-8.749l9.073-9.657l5.833-4.601h11.018l8.1 12.055l-3.628 12.443l-11.342 14.388l-9.398 12.184l-13.48 18.147l-8.426 14.518l.778 1.166l2.01-.194l30.46-6.481l16.462-2.982l19.637-3.37l8.88 4.148l.971 4.213l-3.5 8.62l-20.998 5.184l-24.628 4.926l-36.682 8.685l-.454.324l.519.648l16.526 1.555l7.065.389h17.304l32.21 2.398l8.426 5.574l5.055 6.805l-.843 5.184l-12.962 6.611l-17.498-4.148l-40.83-9.721l-14-3.5h-1.944v1.167l11.666 11.406l21.387 19.314l26.767 24.887l1.36 6.157l-3.434 4.86l-3.63-.518l-23.526-17.693l-9.073-7.972l-20.545-17.304h-1.36v1.814l4.73 6.935l25.017 37.59l1.296 11.536l-1.814 3.76l-6.481 2.268l-7.13-1.297l-14.647-20.544l-15.1-23.138l-12.185-20.739l-1.49.843l-7.194 77.448l-3.37 3.953l-7.778 2.981l-6.48-4.925l-3.436-7.972l3.435-15.749l4.148-20.544l3.37-16.333l3.046-20.285l1.815-6.74l-.13-.454l-1.49.194l-15.295 20.999l-23.267 31.433l-18.406 19.702l-4.407 1.75l-7.648-3.954l.713-7.064l4.277-6.286l25.47-32.405l15.36-20.092l9.917-11.6l-.065-1.686h-.583L44.07 198.125l-12.055 1.555l-5.185-4.86l.648-7.972l2.463-2.593l20.35-13.999z"/>
-        </svg>
-      </div>
-      <div class="sk-name">CLAUDE CODE</div><span class="sk-tag">IA</span>
-    </div>
-    <div class="sk sa">
-      <!-- Google Gemini (simple-icons) -->
-      <div class="sk-logo">
-        <svg viewBox="0 0 24 24" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="gGem" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#4285F4"/>
-              <stop offset="100%" stop-color="#A259FF"/>
-            </linearGradient>
-          </defs>
-          <path fill="url(#gGem)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68q.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58a12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68q-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96q2.19.93 3.81 2.55t2.55 3.81"/>
-        </svg>
-      </div>
-      <div class="sk-name">GEMINI</div><span class="sk-tag">IA</span>
-    </div>
-    <!-- HERRAMIENTAS -->
-    <div class="sk st">
-      <div class="sk-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"></div>
-      <div class="sk-name">REACT</div><span class="sk-tag">HERRAMIENTA</span>
-    </div>
-    <div class="sk st">
-      <!-- Amazon Web Services (simple-icons) -->
-      <div class="sk-logo">
-        <svg viewBox="0 0 24 24" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
-          <path fill="#FF9900" d="M6.763 10.036q.002.446.088.71c.064.176.144.368.256.576c.04.063.056.127.056.183q.002.12-.152.24l-.503.335a.4.4 0 0 1-.208.072q-.12-.002-.239-.112a2.5 2.5 0 0 1-.287-.375a6 6 0 0 1-.248-.471q-.934 1.101-2.347 1.101c-.67 0-1.205-.191-1.596-.574q-.588-.575-.59-1.533c0-.678.239-1.23.726-1.644c.487-.415 1.133-.623 1.955-.623c.272 0 .551.024.846.064c.296.04.6.104.918.176v-.583q-.001-.909-.375-1.277c-.255-.248-.686-.367-1.3-.367c-.28 0-.568.031-.863.103q-.443.106-.862.272a2 2 0 0 1-.28.104a.5.5 0 0 1-.127.023q-.168.002-.168-.247v-.391c0-.128.016-.224.056-.28a.6.6 0 0 1 .224-.167a4.6 4.6 0 0 1 1.005-.36a4.8 4.8 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647q.66.645.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144a1.8 1.8 0 0 0 .758-.51a1.3 1.3 0 0 0 .272-.512c.047-.191.08-.423.08-.694v-.335a7 7 0 0 0-.735-.136a6 6 0 0 0-.75-.048c-.535 0-.926.104-1.19.32c-.263.215-.39.518-.39.917c0 .375.095.655.295.846c.191.2.47.296.838.296m6.41.862c-.144 0-.24-.024-.304-.08c-.064-.048-.12-.16-.168-.311L7.586 5.55a1.4 1.4 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783q.227-.001.31.08c.065.048.113.16.16.312l1.342 5.284l1.245-5.284q.058-.24.151-.312a.55.55 0 0 1 .32-.08h.638c.152 0 .256.025.32.08c.063.048.12.16.151.312l1.261 5.348l1.381-5.348q.074-.24.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2c0 .04-.009.08-.017.128a1 1 0 0 1-.056.2l-1.923 6.17q-.072.24-.168.311a.5.5 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08c-.063-.056-.119-.16-.15-.32l-1.238-5.148l-1.23 5.14c-.04.16-.087.264-.15.32c-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143c-.399-.096-.71-.2-.918-.32c-.128-.071-.215-.151-.247-.223a.6.6 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247q.072 0 .144.024c.048.016.12.048.2.08q.408.181.878.279c.319.064.63.096.95.096c.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758a.78.78 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.9 1.9 0 0 1-.4-1.158q0-.502.216-.886c.144-.255.335-.479.575-.654c.24-.184.51-.32.83-.415c.32-.096.655-.136 1.006-.136c.175 0 .359.008.535.032c.183.024.35.056.518.088q.24.058.455.127q.216.072.336.144a.7.7 0 0 1 .24.2a.43.43 0 0 1 .071.263v.375q-.002.254-.184.256a.8.8 0 0 1-.303-.096a3.65 3.65 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223s-.375.383-.375.71c0 .224.08.416.24.567c.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767s.367.702.367 1.117c0 .343-.072.655-.207.926a2.2 2.2 0 0 1-.583.703c-.248.2-.543.343-.886.447c-.36.111-.734.167-1.142.167m1.509 3.88c-2.626 1.94-6.442 2.969-9.722 2.969c-4.598 0-8.74-1.7-11.87-4.526c-.247-.223-.024-.527.272-.351c3.384 1.963 7.559 3.153 11.877 3.153c2.914 0 6.114-.607 9.06-1.852c.439-.2.814.287.383.607m1.094-1.246c-.336-.43-2.22-.207-3.074-.103c-.255.032-.295-.192-.063-.36c1.5-1.053 3.967-.75 4.254-.399c.287.36-.08 2.826-1.485 4.007c-.215.184-.423.088-.327-.151c.32-.79 1.03-2.57.695-2.994"/>
-        </svg>
-      </div>
-      <div class="sk-name">AWS</div><span class="sk-tag">HERRAMIENTA</span>
-    </div>
-    <div class="sk st">
-      <div class="sk-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"></div>
-      <div class="sk-name">GitHub</div><span class="sk-tag">HERRAMIENTA</span>
-    </div>
-
-    <div class="sk st">
-      <div class="sk-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"></div>
-      <div class="sk-name">Git</div><span class="sk-tag">HERRAMIENTA</span>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== PROYECTOS ==================== -->
-<section class="section reveal" id="projects">
-  <div class="sec-head">
-    <div class="sec-n">03</div>
-    <h2 class="sec-t">PROYECTOS</h2>
-    <div class="sec-line"></div>
-  </div>
-
-  <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carrusel" aria-label="Proyectos">
-    <div class="car-viewport">
-      <div class="car-track">
-
-        <!-- #001 LA 5TA AVENIDA — logo: assets/img/logos/la5taavenida.png -->
-        <div class="car-slide">
-          <a class="proj-card" href="https://la5taavenida.online" target="_blank" rel="noopener">
-            <div class="proj-top">
-              <span class="proj-num">#001</span>
-              <span class="proj-badge"><svg class="ic"><use href="#i-spark"/></svg>PRODUCCIÓN</span>
-            </div>
-            <div class="proj-icon-wrap">
-              <span class="plate"><img src="assets/img/logos/la5taavenida.png" alt="Logo de La 5ta Avenida" loading="lazy"></span>
-            </div>
-            <h3 class="proj-title">LA 5TA AVENIDA</h3>
-            <p class="proj-desc">
-              Sitio web y sistema de gestión de citas para el salón de belleza La 5ta Avenida: landing con servicios, precios, promociones y horarios, agenda de citas en línea para el cliente y panel de administración de citas y clientes.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">SITIO WEB</span>
-              <span class="proj-tag">GESTIÓN DE CITAS</span>
-            </div>
-            <span class="proj-link"><svg class="ic"><use href="#i-external"/></svg>la5taavenida.online</span>
-          </a>
-        </div>
-
-        <!-- #002 PRETTY FACE'S BEAUTY CENTER — logo: assets/img/logos/prettyfaces.jpg -->
-        <div class="car-slide">
-          <a class="proj-card" href="https://prettyfacesbeautycenter.com" target="_blank" rel="noopener">
-            <div class="proj-top">
-              <span class="proj-num">#002</span>
-              <span class="proj-badge"><svg class="ic"><use href="#i-spark"/></svg>PRODUCCIÓN</span>
-            </div>
-            <div class="proj-icon-wrap">
-              <img src="assets/img/logos/prettyfaces.jpg" alt="Logo de Pretty Face's Beauty Center" loading="lazy">
-            </div>
-            <h3 class="proj-title">PRETTY FACE'S BEAUTY CENTER</h3>
-            <p class="proj-desc">
-              Sistema de gestión completo para un centro de estética en salud capilar, cuidado de la piel y mejoramiento estético: sitio público, panel de administración de servicios y clientes, y emisión de tickets y recibos.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">SITIO WEB</span>
-              <span class="proj-tag">PANEL ADMIN</span>
-              <span class="proj-tag">SPA</span>
-            </div>
-            <span class="proj-link"><svg class="ic"><use href="#i-external"/></svg>prettyfacesbeautycenter.com</span>
-          </a>
-        </div>
-
-        <!-- #003 BURGER GRILL CORNER — logo: assets/img/logos/burguergrill.png -->
-        <div class="car-slide">
-          <a class="proj-card" href="https://www.burguergrillcorner.com" target="_blank" rel="noopener">
-            <div class="proj-top">
-              <span class="proj-num">#003</span>
-              <span class="proj-badge"><svg class="ic"><use href="#i-spark"/></svg>PRODUCCIÓN</span>
-            </div>
-            <div class="proj-icon-wrap">
-              <span class="plate"><img src="assets/img/logos/burguergrill.png" alt="Logo de Burger Grill Corner" loading="lazy"></span>
-            </div>
-            <h3 class="proj-title">BURGER GRILL CORNER</h3>
-            <p class="proj-desc">
-              Sitio web en producción para un restaurante de hamburguesas y parrilla: menú con precios e imágenes de cada platillo, specials de la casa, sección de terraza, galería del lugar y contacto directo.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">SITIO WEB</span>
-              <span class="proj-tag">MENÚ</span>
-              <span class="proj-tag">RESTAURANTE</span>
-            </div>
-            <span class="proj-link"><svg class="ic"><use href="#i-external"/></svg>burguergrillcorner.com</span>
-          </a>
-        </div>
-
-        <!-- #004 INSTITUTO KAMBES — logo: assets/img/logos/kambes.jpg -->
-        <div class="car-slide">
-          <a class="proj-card" href="https://institutokambes.com" target="_blank" rel="noopener">
-            <div class="proj-top">
-              <span class="proj-num">#004</span>
-              <span class="proj-badge"><svg class="ic"><use href="#i-spark"/></svg>PRODUCCIÓN</span>
-            </div>
-            <div class="proj-icon-wrap">
-              <img src="assets/img/logos/kambes.jpg" alt="Logo del Instituto Kambes" loading="lazy">
-            </div>
-            <h3 class="proj-title">INSTITUTO KAMBES</h3>
-            <p class="proj-desc">
-              Sitio web institucional en producción para el Instituto Kambes. Plataforma educativa con información académica, oferta de programas y presencia digital completa para la institución.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">HTML</span>
-              <span class="proj-tag">CSS</span>
-              <span class="proj-tag">WEB</span>
-            </div>
-            <span class="proj-link"><svg class="ic"><use href="#i-external"/></svg>institutokambes.com</span>
-          </a>
-        </div>
-
-        <!-- #005 LISEO / LICEO TECNOLÓGICO — logo: assets/img/logos/liceo.png -->
-        <div class="car-slide">
-          <a class="proj-card" href="https://liseoportal.com" target="_blank" rel="noopener">
-            <div class="proj-top">
-              <span class="proj-num">#005</span>
-              <span class="proj-badge"><svg class="ic"><use href="#i-spark"/></svg>PRODUCCIÓN</span>
-            </div>
-            <div class="proj-icon-wrap">
-              <span class="plate"><img src="assets/img/logos/liceo.png" alt="Logo del Liceo Tecnológico" loading="lazy"></span>
-            </div>
-            <h3 class="proj-title">LICEO TECNOLÓGICO</h3>
-            <p class="proj-desc">
-              Portal de control escolar para una institución educativa privada que ofrece preparatoria acelerada y cursos de regularización en línea. Incluye acceso institucional por correo y contraseña, gestión académica, reportes en PDF y pagos con MercadoPago.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">DJANGO</span>
-              <span class="proj-tag">MYSQL</span>
-              <span class="proj-tag">PORTAL ESCOLAR</span>
-            </div>
-            <span class="proj-link"><svg class="ic"><use href="#i-external"/></svg>liseoportal.com</span>
-          </a>
-        </div>
-
-        <!-- #006 TRACKPOOL — logo: assets/img/logos/trackpool.png -->
-        <div class="car-slide">
-          <a class="proj-card" href="http://18.116.27.200/login" target="_blank" rel="noopener">
-            <div class="proj-top">
-              <span class="proj-num">#006</span>
-              <span class="proj-badge wip"><svg class="ic"><use href="#i-code"/></svg>PoC</span>
-            </div>
-            <div class="proj-icon-wrap">
-              <span class="plate"><img src="assets/img/logos/trackpool.png" alt="Logo de Trackpool" loading="lazy"></span>
-            </div>
-            <h3 class="proj-title">TRACKPOOL · ATRACCIÓN DE TALENTO</h3>
-            <p class="proj-desc">
-              PoC del proceso de Atracción de Talento de El Puerto de Liverpool: de la requisición de una vacante hasta la carta de oferta, con semáforo de evaluación, entrevistas por checklist, historial auditable y notificaciones en cada etapa. SPA en React con API REST en FastAPI.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">REACT</span>
-              <span class="proj-tag">FASTAPI</span>
-              <span class="proj-tag">API REST</span>
-            </div>
-            <span class="proj-link"><svg class="ic"><use href="#i-external"/></svg>18.116.27.200</span>
-          </a>
-        </div>
-
-        <!-- #007 AUTOCOMPLETADO DE CONSTANCIAS -->
-        <div class="car-slide">
-          <a class="proj-card" href="https://github.com/Laineess/Autocompletado_De_Constancias" target="_blank" rel="noopener">
-            <div class="proj-top">
-              <span class="proj-num">#007</span>
-              <span class="proj-badge wip"><svg class="ic"><use href="#i-github"/></svg>GITHUB</span>
-            </div>
-            <div class="proj-icon-wrap">
-              <div class="proj-icon-fallback"><svg class="ic"><use href="#i-doc"/></svg></div>
-            </div>
-            <h3 class="proj-title">AUTOCOMPLETADO DE CONSTANCIAS</h3>
-            <p class="proj-desc">
-              Programa de apoyo para control escolar de la UAEMex que auto-rellena constancias de alumnos usando procesamiento de texto con Python. Automatiza tareas administrativas repetitivas.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">PYTHON</span>
-              <span class="proj-tag">NLP</span>
-              <span class="proj-tag">AUTOMATIZACIÓN</span>
-            </div>
-            <span class="proj-link"><svg class="ic"><use href="#i-external"/></svg>Ver en GitHub</span>
-          </a>
-        </div>
-
-        <!-- #008 CONTROL KAMBES -->
-        <div class="car-slide">
-          <a class="proj-card" href="https://github.com/Laineess/ControlKambes" target="_blank" rel="noopener">
-            <div class="proj-top">
-              <span class="proj-num">#008</span>
-              <span class="proj-badge wip"><svg class="ic"><use href="#i-github"/></svg>GITHUB</span>
-            </div>
-            <div class="proj-icon-wrap">
-              <div class="proj-icon-fallback"><svg class="ic"><use href="#i-school"/></svg></div>
-            </div>
-            <h3 class="proj-title">CONTROL KAMBES</h3>
-            <p class="proj-desc">
-              Portal de control escolar diseñado para universidades particulares. Sistema de gestión académica que centraliza el control administrativo y escolar de la institución.
-            </p>
-            <div class="proj-tags">
-              <span class="proj-tag">WEB</span>
-              <span class="proj-tag">GESTIÓN</span>
-              <span class="proj-tag">EDUCACIÓN</span>
-            </div>
-            <span class="proj-link"><svg class="ic"><use href="#i-external"/></svg>Ver en GitHub</span>
-          </a>
-        </div>
-
+      <div class="fila cursos">
+        <h4>LinkedIn Learning</h4>
+        <dl>
+          <div><dt>Backend</dt><dd>Domina Spring Boot</dd><dd>Java esencial</dd><dd>Java Concurrency Troubleshooting: Latency and Throughput</dd></div>
+          <div><dt>Datos</dt><dd>MongoDB esencial</dd><dd>Database Foundations: Data Structures</dd></div>
+          <div><dt>Arquitectura</dt><dd>Ruta: Conviértete en especialista en arquitectura de software</dd><dd>Domain-Driven Design</dd><dd>Diseño de sistemas de software esencial</dd><dd>Programming Foundations: Algorithms</dd></div>
+          <div><dt>Cloud</dt><dd>Ruta: Conviértete en administrador cloud</dd></div>
+        </dl>
       </div>
     </div>
+  </section>
 
-    <div class="car-bar">
-      <button class="car-btn" type="button" data-prev aria-label="Proyecto anterior"><svg class="ic"><use href="#i-chev-l"/></svg></button>
-      <div class="car-dots"></div>
-      <span class="car-count">01 / 08</span>
-      <button class="car-btn" type="button" data-next aria-label="Proyecto siguiente"><svg class="ic"><use href="#i-chev-r"/></svg></button>
+  <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
+    <div class="contacto-texto">
+      <h2 id="titulo-contacto">¿Listo para colaborar?</h2>
+      <p class="bajada">Elige a Carlos como tu desarrollador.</p>
+      <ul class="ventana opciones">
+        <li><a href="mailto:carlosg93918@gmail.com">Escribir un correo<small>carlosg93918@gmail.com</small></a></li>
+        <li><a href="https://github.com/Laineess" target="_blank" rel="noopener">Ver mi GitHub<small>github.com/Laineess</small></a></li>
+        <li><a href="https://www.linkedin.com/in/carlos-gonz%C3%A1lez-laines-09527a284/" target="_blank" rel="noopener">Conectar en LinkedIn<small>Carlos González Laines</small></a></li>
+        <li><button type="button" id="b-copiar" data-correo="carlosg93918@gmail.com"><span>Copiar mi correo</span><small>Para pegarlo donde quieras</small></button></li>
+      </ul>
     </div>
+    <img class="saludo" src="assets/img/criaturas/lagarto-frente.png" alt="Laineess, un lagarto rapero con lentes oscuros, chaqueta negra y cadenas de oro, saluda con una seña" width="96" height="99">
+    <footer>
+      <p>© 2026 Carlos González Laines. Ldevs. Todos los derechos reservados.</p>
+    </footer>
+  </section>
+</div>
+</main>
+
+<!-- Lista completa de proyectos (botón «Ver lista») -->
+<dialog class="ventana lista" id="lista" aria-labelledby="titulo-lista">
+  <div class="lista-cabeza">
+    <h2 id="titulo-lista">Todos los proyectos</h2>
+    <button type="button" class="boton" id="b-cerrar">Cerrar</button>
   </div>
-</section>
+  <ol id="lista-items"></ol>
+</dialog>
 
-<!-- ==================== CONTACTO ==================== -->
-<section class="section reveal" id="contact">
-  <div class="sec-head">
-    <div class="sec-n">04</div>
-    <h2 class="sec-t">CONTACTO</h2>
-    <div class="sec-line"></div>
-  </div>
-  <div class="contact-box">
-    <h2 class="ct-title">¿LISTO PARA<br>COLABORAR?</h2>
-    <p class="ct-sub">Elige a Carlos como tu desarrollador</p>
-    <div class="ct-links">
-      <!-- Cambia por tu email real -->
-      <a class="btn-r" href="mailto:carlosg93918@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>EMAIL</a>
-      <!-- Cambia por tu URL de GitHub -->
-      <a class="btn-o" href="https://github.com/Laineess" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>GITHUB</a>
-      <!-- Cambia por tu URL de LinkedIn -->
-      <a class="btn-o" href="https://www.linkedin.com/in/carlos-gonz%C3%A1lez-laines-undefined-09527a284/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BWaZIic7jSf2%2FSm6jUGVBBA%3D%3D" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg>LINKEDIN</a>
-    </div>
-  </div>
-</section>
+<div class="cortina" id="cortina" aria-hidden="true"></div>
 
-<!-- ==================== FOOTER ==================== -->
-<footer>
-  <div class="ft">
-    © 2025 CARLOS GONZÁLEZ LAINES · ALL RIGHTS RESERVED Ldevs<br>
-  </div>
-  <div class="balls">
-    <div class="ball"></div>
-    <div class="ball"></div>
-    <div class="ball"></div>
-  </div>
-</footer>
-
-</div><!-- /.wrap -->
-
-<script>
-/* Reveal on scroll */
-const io = new IntersectionObserver(
-  entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); }),
-  { threshold: 0.08 }
-);
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-/* Fallback: si un logo SVG/img falla en cargar, mantener fallback silencioso */
-document.querySelectorAll('.sk-logo img').forEach(img => {
-  img.onerror = function(){ this.style.display='none'; };
-});
-
-/* Fallback: si falla la foto de perfil, se muestra el icono de usuario */
-const avatar = document.querySelector('.avatar img');
-if (avatar) avatar.onerror = function(){ this.style.display='none'; };
-
-/* ==================== CARRUSEL DE PROYECTOS ==================== */
-const car = document.getElementById('carousel');
-if (car) {
-  const track   = car.querySelector('.car-track');
-  const slides  = [...car.querySelectorAll('.car-slide')];
-  const dotsBox = car.querySelector('.car-dots');
-  const counter = car.querySelector('.car-count');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DELAY   = 4000;
-  const total   = slides.length;
-  let idx = 0, timer = null, paused = false;
-
-  const pad = n => String(n).padStart(2, '0');
-  const dotEls = slides.map((_, n) => {
-    const d = document.createElement('button');
-    d.type = 'button';
-    d.className = 'dot';
-    d.setAttribute('aria-label', 'Ir al proyecto ' + (n + 1));
-    d.addEventListener('click', () => { go(n); restart(); });
-    dotsBox.appendChild(d);
-    return d;
-  });
-
-  function render() {
-    track.style.transform = 'translateX(' + (-idx * 100) + '%)';
-    dotEls.forEach((d, n) => d.classList.toggle('on', n === idx));
-    counter.textContent = pad(idx + 1) + ' / ' + pad(total);
-  }
-  function go(n)  { idx = (n + total) % total; render(); }
-  function next() { go(idx + 1); }
-  function prev() { go(idx - 1); }
-  function start(){ if (reduced) return; timer = setInterval(() => { if (!paused) next(); }, DELAY); }
-  function stop() { clearInterval(timer); timer = null; }
-  function restart(){ stop(); start(); }
-
-  car.querySelector('[data-next]').addEventListener('click', () => { next(); restart(); });
-  car.querySelector('[data-prev]').addEventListener('click', () => { prev(); restart(); });
-
-  car.addEventListener('mouseenter', () => paused = true);
-  car.addEventListener('mouseleave', () => paused = false);
-  car.addEventListener('focusin',  () => paused = true);
-  car.addEventListener('focusout', () => paused = false);
-  document.addEventListener('visibilitychange', () => { paused = document.hidden; });
-
-  car.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { next(); restart(); e.preventDefault(); }
-    if (e.key === 'ArrowLeft')  { prev(); restart(); e.preventDefault(); }
-  });
-
-  let x0 = null;
-  car.addEventListener('pointerdown', e => { x0 = e.clientX; });
-  car.addEventListener('pointerup', e => {
-    if (x0 === null) return;
-    const dx = e.clientX - x0;
-    if (Math.abs(dx) > 45) { dx < 0 ? next() : prev(); restart(); }
-    x0 = null;
-  });
-
-  render();
-  start();
-}
-</script>
+<!-- si el script no carga, la página se queda en su versión de lista -->
+<script src="assets/js/combate.js" onerror="document.documentElement.classList.remove('juego')"></script>
 </body>
 </html>
