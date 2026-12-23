@@ -133,7 +133,8 @@ const mundo = $('#mundo'), escena = $('#escena'), lienzo = $('#lienzo'), g = lie
 const T = { entra: .24, turno: .27, cae: .12, ficha: .5, sale: .1 };
 const INICIO = .74;                               // antes del primer rival, la mascota llega y da media vuelta
 const LLEGADA = .54;                              // parte de esa llegada que ocurre mientras el valle se va descubriendo
-const GESTO = { escritorio: .6, movil: .8 };      // pantallas de scroll que ocupa cada proyecto: menos es más corto
+const GESTO = { escritorio: .7, movil: .85 };     // pantallas de scroll que ocupa cada proyecto: menos es más corto
+const FICHA_EN = .36;                             // parte de ese tramo en la que la ficha ya está a la vista, aunque la persona baje sin detenerse
 let S = 1, total = 1;                             // alto de pantalla y largo del recorrido
 let cursor = INICIO;
 for (const c of combates) {
@@ -145,7 +146,7 @@ total = cursor + .28;
 const paradas = combates.flatMap(c => [c.tTurnos - .008, ...c.turnos.map((_, j) => j).filter(j => j < c.turnos.length - 1 && c.turnos[j + 1].quien === 'propio').map(j => c.tTurnos + (j + .98) * T.turno), c.tFicha + T.ficha * .42]);
 // cuánto dura cada momento, en milisegundos: RITMO al jugar con el botón, RAPIDO cuando la pelea se juega sola con el scroll
 const RITMO = { llegada: 3200, entra: 2300, turno: 2700, respiro: 450, cae: 1100, ficha: 700, seVa: 600 };
-const RAPIDO = { llegada: 1600, entra: 1200, turno: 1900, respiro: 0, cae: 650, ficha: 450, seVa: 350 };
+const RAPIDO = { llegada: 1400, entra: 900, turno: 1500, respiro: 0, cae: 450, ficha: 300, seVa: 250 };
 const tramos = [{ a: LLEGADA - 1, b: INICIO, tipo: 'llegada' }, ...combates.flatMap(c => [
   { a: c.t0, b: c.tTurnos, tipo: 'entra' },
   ...c.turnos.map((_, j) => ({ a: c.tTurnos + j * T.turno, b: c.tTurnos + (j + 1) * T.turno, tipo: 'turno', pausa: true, previo: j < c.turnos.length - 1 && c })),
@@ -493,7 +494,9 @@ const zonaDe = u => u < INICIO ? -1 : Math.min(cuantos, Math.floor((u - INICIO) 
 const pFicha = i => combates[i].tFicha + T.ficha * .42;
 
 /* La jugada avanza el guion con el reloj, momento por momento. Con el botón va a ritmo de juego y espera la siguiente orden;
-   con el scroll va resumida hasta la ficha, y se acelera si la persona sigue bajando. */
+   con el scroll va resumida y avanza con lo que vaya adelante, el reloj o el scroll: así la ficha siempre sale antes de pasar al siguiente. */
+const enTramo = () => topar((enPantallas() - INICIO) / gesto - zonaDe(enPantallas())); // 0 al entrar a un proyecto, 1 al salir
+let rapidez = 0, uAntes = 0;                      // proyectos por segundo que está cruzando el scroll
 let jugada = null, espera = null, camX = 0, horaX = 0;
 function juega(hasta, auto = false) {
   const pasosJ = [], R = auto ? RAPIDO : RITMO, desde = suavizado; let resumido = false;
@@ -502,10 +505,12 @@ function juega(hasta, auto = false) {
     if (auto && t.previo && desde <= t.previo.tTurnos) { resumido = true; continue; }
     pasosJ.push({ a, b, ms: R[t.tipo] * (b - a) / (t.b - t.a) }); if (t.pausa && R.respiro && b === t.b && b < hasta) pasosJ.push({ a: b, b, ms: R.respiro });
   }
-  jugada = pasosJ.length ? { pasos: pasosJ, n: 0, t: 0, vel: 1, auto, resumido, z: zonaDe(enPantallas()), u: enPantallas() } : null; sucio = true;
+  jugada = pasosJ.length ? { pasos: pasosJ, n: 0, t: 0, vel: 1, auto, resumido, z: zonaDe(enPantallas()), va: 0, dura: pasosJ.reduce((s, q) => s + q.ms, 0), f0: enTramo() } : null; sucio = true;
 }
 function avanzaJugada(dt) {
-  jugada.t += dt * jugada.vel; const n0 = jugada.n;
+  let d = dt * jugada.vel; const n0 = jugada.n;
+  if (jugada.auto) d = Math.max(d, jugada.dura * topar((enTramo() - jugada.f0) / Math.max(.15, FICHA_EN - jugada.f0)) - jugada.va);
+  jugada.va += d; jugada.t += d;
   while (jugada.n < jugada.pasos.length && jugada.t >= jugada.pasos[jugada.n].ms) { jugada.t -= jugada.pasos[jugada.n].ms; jugada.n++; }
   const q = jugada.pasos[jugada.n]; if (q && jugada.n !== n0 && Math.abs(q.a - jugada.pasos[jugada.n - 1].b) > .02) salta(q.a);
   suavizado = q ? mezcla(q.a, q.b, q.ms ? jugada.t / q.ms : 1) : jugada.pasos.at(-1).b; if (!q) jugada = null; sucio = true;
@@ -515,14 +520,15 @@ function salta(p) {                               // cambia de instante sin brin
 }
 const coloca = p => { jugada = espera = null; camX = horaX = 0; suavizado = p; sucio = true; };
 function sigueScroll(dt) {
-  const u = enPantallas(), z = zonaDe(u);
+  const u = enPantallas(), z = zonaDe(u); rapidez += ((u - uAntes) / gesto / Math.max(dt, 4) * 1000 - rapidez) * (1 - Math.exp(-dt / 90)); uAntes = u;
   if (espera && (z !== espera.z || Math.abs(u - espera.u) > .08)) { espera = null; if (jugada && !jugada.auto) jugada = null; } // la persona retomó el scroll
-  if (jugada && jugada.auto) { if (z !== jugada.z) jugada = null; else if (Math.abs(u - jugada.u) > .2) jugada.vel = 3; }
+  if (jugada && jugada.auto && z !== jugada.z) jugada = null;
   if (jugada) return avanzaJugada(dt);
   if (espera) return;
   if (z >= 0 && z < cuantos) {                    // en la zona de un proyecto: pelear hasta mostrar su ficha
     const c = combates[z], fin = pFicha(z); if (Math.abs(suavizado - fin) < .002) return;
     if (suavizado > fin) { if (suavizado < c.t1 + .3 && z === cuantos - 1 || suavizado < c.t1) { suavizado += (fin - suavizado) * (1 - Math.exp(-dt * .012)); sucio = true; if (suavizado - fin < .003) suavizado = fin; return; } salta(c.tFicha); }
+    else if (rapidez > 2.5) salta(rapidez > 4 ? c.tFicha : c.tCae); // va muy rápido: el rival ya está cayendo, o directo a la ficha
     else if (suavizado < (z ? pFicha(z - 1) - .01 : LLEGADA - 1.1)) salta(c.t0);
     return juega(fin, true);
   }
