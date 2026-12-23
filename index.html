@@ -55,7 +55,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 </head>
 <body>
 
-<a class="salto" href="#habilidades">Saltar el combate e ir a habilidades</a>
+<a class="salto" href="#sobre-mi">Saltar el menú e ir al contenido</a>
 
 <!-- ==================== BARRA Y MENÚ ==================== -->
 <header class="barra">
@@ -65,39 +65,147 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   </a>
   <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   <nav class="menu" id="menu" aria-label="Principal">
-    <a href="#proyectos">Proyectos</a>
-    <a href="#habilidades">Habilidades</a>
     <a href="#sobre-mi">Sobre mí</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#proyectos">Proyectos</a>
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
 
 <main>
 
-<!-- ==================== INICIO + PROYECTOS (mismo escenario) ==================== -->
-<div class="mundo" id="mundo">
+<!-- El valle: se dibuja aquí en el inicio y en el combate; las demás secciones pasan por encima -->
+<canvas id="lienzo" aria-hidden="true"></canvas>
 
-  <section class="inicio" id="inicio">
-    <div class="inicio-texto">
-      <h1>Carlos González Laines</h1>
-      <div class="ventana saludo-inicial">
-        <p class="rol">Ingeniero de software enfocado en backend, web, cloud e IA</p>
-        <p class="lema">Diseño la arquitectura, las APIs y los datos de un sistema, construyo su parte web y lo llevo a la nube. Integro inteligencia artificial donde de verdad ayuda y cuido que el código sea claro, escalable y fácil de mantener.</p>
-        <p class="disponible"><span></span>Disponible para proyectos</p>
-      </div>
-      <p class="acciones">
-        <a class="boton principal" href="#proyectos">Ver proyectos</a>
-        <a class="boton" href="#contacto">Contactar</a>
-      </p>
+<!-- ==================== INICIO ==================== -->
+<section class="inicio" id="inicio">
+  <div class="inicio-texto">
+    <h1>Carlos González Laines</h1>
+    <div class="ventana saludo-inicial">
+      <p class="rol">Ingeniero de software enfocado en backend, web, cloud e IA</p>
+      <p class="lema">Diseño la arquitectura, las APIs y los datos de un sistema, construyo su parte web y lo llevo a la nube. Integro inteligencia artificial donde de verdad ayuda y cuido que el código sea claro, escalable y fácil de mantener.</p>
+      <p class="disponible"><span></span>Disponible para proyectos</p>
     </div>
-    <p class="baja" id="baja" aria-hidden="true">Baja para combatir</p>
-    <!-- solo se ve en la versión sin animación; en el combate la mascota se dibuja en el canvas -->
-    <img class="saludo posando" src="assets/img/criaturas/lagarto-frente.png" alt="Laineess, el lagarto rapero del portafolio, posa frente al volcán" width="96" height="99">
+    <p class="acciones">
+      <a class="boton principal" href="#proyectos">Ver proyectos</a>
+      <a class="boton" href="#contacto">Contactar</a>
+    </p>
+  </div>
+  <p class="baja" id="baja" aria-hidden="true">Baja para conocerme</p>
+  <!-- solo se ve en la versión sin animación; en el combate la mascota se dibuja en el canvas -->
+  <img class="saludo posando" src="assets/img/criaturas/lagarto-frente.png" alt="Laineess, el lagarto rapero del portafolio, posa frente al volcán" width="96" height="99">
+</section>
+
+<!-- ==================== LA MAÑANA: SOBRE MÍ Y HABILIDADES ==================== -->
+<div class="cielo manana" id="manana">
+
+  <section class="banda sobre-mi" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+    <h2 id="titulo-sobre-mi">Sobre mí</h2>
+    <div class="ventana credencial">
+      <!-- Para cambiar tu foto: reemplaza assets/img/yo-480.webp y yo-480.jpg -->
+      <picture class="foto">
+        <source srcset="assets/img/yo-480.webp" type="image/webp">
+        <img src="assets/img/yo-480.jpg" alt="Foto de Carlos González Laines" width="480" height="480" loading="lazy">
+      </picture>
+      <div class="datos-ficha">
+        <p class="alias">Laineess</p>
+        <dl>
+          <div><dt>Ubicación</dt><dd>Toluca, México</dd></div>
+          <div><dt>Especialidad</dt><dd>Backend, web, cloud e IA</dd></div>
+          <div><dt>Nivel</dt><dd>Avanzado</dd></div>
+          <div><dt>Entrenador</dt><dd>Nv. 150, ID CGL-001</dd></div>
+        </dl>
+      </div>
+      <dl class="poderes">
+        <div style="--v:92"><dt>Código</dt><dd>92</dd></div>
+        <div style="--v:90"><dt>IA</dt><dd>90</dd></div>
+        <div style="--v:85"><dt>Automatización</dt><dd>85</dd></div>
+        <div style="--v:78"><dt>Datos</dt><dd>78</dd></div>
+      </dl>
+      <p class="historia">Soy Carlos González Laines, ingeniero de software con pasión por el backend, el desarrollo web, la nube y la inteligencia artificial. Me especializo en construir soluciones tecnológicas que combinan programación tradicional con herramientas modernas de IA. Siempre estoy explorando nuevas tecnologías para resolver problemas del mundo real de forma más eficiente, inteligente y escalable.</p>
+    </div>
+
+    <!-- Formación: cada renglón es un tema. Para agregar un curso, copia un <li> -->
+    <div class="ventana formacion" id="formacion">
+      <h3>Formación</h3>
+      <div class="fila uni">
+        <h4>Carrera</h4>
+        <ul><li><b>Ingeniería en Software</b> Universidad Autónoma del Estado de México, de agosto de 2022 a agosto de 2027</li></ul>
+      </div>
+      <div class="fila mongo">
+        <h4>Insignias de MongoDB</h4>
+        <ul class="medallas">
+          <li><a href="https://learn.mongodb.com/courses/schema-design-optimization" target="_blank" rel="noopener">Schema Design Optimization</a></li>
+          <li><a href="https://learn.mongodb.com/courses/schema-design-patterns-and-antipatterns" target="_blank" rel="noopener">Schema Design Patterns and Anti-patterns</a></li>
+          <li><a href="https://learn.mongodb.com/courses/advanced-schema-patterns-and-antipatterns" target="_blank" rel="noopener">Advanced Schema Design Patterns and Anti-patterns</a></li>
+        </ul>
+      </div>
+      <div class="fila cursos">
+        <h4>LinkedIn Learning</h4>
+        <dl>
+          <div><dt>Backend</dt><dd>Domina Spring Boot</dd><dd>Java esencial</dd><dd>Java Concurrency Troubleshooting: Latency and Throughput</dd></div>
+          <div><dt>Datos</dt><dd>MongoDB esencial</dd><dd>Database Foundations: Data Structures</dd></div>
+          <div><dt>Arquitectura</dt><dd>Ruta: Conviértete en especialista en arquitectura de software</dd><dd>Domain-Driven Design</dd><dd>Diseño de sistemas de software esencial</dd><dd>Programming Foundations: Algorithms</dd></div>
+          <div><dt>Cloud</dt><dd>Ruta: Conviértete en administrador cloud</dd></div>
+        </dl>
+      </div>
+    </div>
   </section>
 
-  <section class="escena" id="escena" aria-labelledby="titulo-proyectos">
-    <canvas id="lienzo" aria-hidden="true"></canvas>
+  <section class="banda habilidades" id="habilidades" aria-labelledby="titulo-habilidades">
+    <h2 id="titulo-habilidades">Habilidades</h2>
+    <p class="bajada">Los movimientos que ya domino, ordenados por tipo.</p>
 
+    <div class="ventana movimientos">
+      <div class="fila lenguaje">
+        <h3>Lenguajes</h3>
+        <ul>
+          <li><img src="assets/img/skills/java.svg" alt="">Java</li>
+          <li><img src="assets/img/skills/python.svg" alt="">Python</li>
+          <li><img src="assets/img/skills/javascript.svg" alt="">JavaScript</li>
+          <li><img src="assets/img/skills/html5.svg" alt="">HTML</li>
+          <li><img src="assets/img/skills/css3.svg" alt="">CSS</li>
+        </ul>
+      </div>
+      <div class="fila marco">
+        <h3>Frameworks y entornos</h3>
+        <ul>
+          <li><img src="assets/img/skills/spring.svg" alt="">Spring</li>
+          <li><img src="assets/img/skills/react.svg" alt="">React</li>
+          <li><img src="assets/img/skills/nodejs.svg" alt="">Node.js</li>
+        </ul>
+      </div>
+      <div class="fila datos">
+        <h3>Datos</h3>
+        <ul>
+          <li><img src="assets/img/skills/mongodb.svg" alt="">MongoDB</li>
+          <li><img src="assets/img/skills/mysql.svg" alt="">SQL</li>
+        </ul>
+      </div>
+      <div class="fila nube">
+        <h3>Nube y herramientas</h3>
+        <ul>
+          <li><img src="assets/img/skills/aws.svg" alt="">AWS</li>
+          <li><img src="assets/img/skills/linux.webp" alt="">Linux</li>
+          <li><img src="assets/img/skills/git.svg" alt="">Git</li>
+          <li><img src="assets/img/skills/github.svg" alt="">GitHub</li>
+        </ul>
+      </div>
+      <div class="fila ia">
+        <h3>IA</h3>
+        <ul>
+          <li><img src="assets/img/skills/claude-code.svg" alt="">Claude Code</li>
+          <li><img src="assets/img/skills/gemini.svg" alt="">Gemini</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PROYECTOS: DEL MEDIODÍA A LA NOCHE ==================== -->
+<div class="mundo" id="mundo">
+
+  <section class="escena" id="escena" aria-labelledby="titulo-proyectos">
     <span class="ancla" id="proyectos"></span>
     <h2 class="letrero" id="titulo-proyectos">Proyectos</h2>
 
@@ -252,7 +360,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           data-fin="¡Archivoraz, el jefe final, cayó! Valle despejado.">
         <article>
           <header>
-            <span class="placa"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#c9402f" d="M8 1l7 4H1z"/><path fill="#f0c08a" d="M2 5h12v9H2z"/><path fill="#7a3a2a" d="M7 10h2v4H7z"/><path fill="#5bb9d3" d="M4 7h2v2H4zm6 0h2v2h-2z"/></svg></span>
+            <span class="placa"><svg viewBox="0 -.5 16 16" aria-hidden="true"><path fill="#c9402f" d="M8 1l7 4H1z"/><path fill="#f0c08a" d="M2 5h12v9H2z"/><path fill="#7a3a2a" d="M7 10h2v4H7z"/><path fill="#5bb9d3" d="M4 7h2v2H4zm6 0h2v2h-2z"/></svg></span>
             <h3>Control Kambes</h3>
             <p class="estado codigo">Portal escolar</p>
           </header>
@@ -281,119 +389,17 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <div class="consola" id="consola">
         <p class="dialogo" id="dialogo" aria-hidden="true"></p>
         <div class="ordenes">
-          <button type="button" id="b-atacar" class="boton principal" title="Pasar al siguiente turno">Atacar</button>
+          <button type="button" id="b-atacar" class="boton principal" title="Jugar el siguiente turno">Atacar</button>
           <button type="button" id="b-lista" class="boton" title="Ver los 8 proyectos en una lista">Ver lista</button>
-          <button type="button" id="b-huir" class="boton" title="Saltar a Habilidades" aria-label="Huir: saltar el combate e ir a habilidades">Huir</button>
+          <button type="button" id="b-huir" class="boton" title="Saltar a Contacto" aria-label="Huir: saltar el combate e ir a contacto">Huir</button>
         </div>
       </div>
     </div>
   </section>
 </div>
 
-<!-- ==================== DE LA NOCHE AL AMANECER ==================== -->
-<div class="cielo" id="cielo">
-
-  <section class="banda habilidades" id="habilidades" aria-labelledby="titulo-habilidades">
-    <h2 id="titulo-habilidades">Habilidades</h2>
-    <p class="bajada">Los movimientos que ya domino, ordenados por tipo.</p>
-
-    <div class="ventana movimientos">
-      <div class="fila lenguaje">
-        <h3>Lenguajes</h3>
-        <ul>
-          <li><img src="assets/img/skills/java.svg" alt="">Java</li>
-          <li><img src="assets/img/skills/python.svg" alt="">Python</li>
-          <li><img src="assets/img/skills/javascript.svg" alt="">JavaScript</li>
-          <li><img src="assets/img/skills/html5.svg" alt="">HTML</li>
-          <li><img src="assets/img/skills/css3.svg" alt="">CSS</li>
-        </ul>
-      </div>
-      <div class="fila marco">
-        <h3>Frameworks y entornos</h3>
-        <ul>
-          <li><img src="assets/img/skills/spring.svg" alt="">Spring</li>
-          <li><img src="assets/img/skills/react.svg" alt="">React</li>
-          <li><img src="assets/img/skills/nodejs.svg" alt="">Node.js</li>
-        </ul>
-      </div>
-      <div class="fila datos">
-        <h3>Datos</h3>
-        <ul>
-          <li><img src="assets/img/skills/mongodb.svg" alt="">MongoDB</li>
-          <li><img src="assets/img/skills/mysql.svg" alt="">SQL</li>
-        </ul>
-      </div>
-      <div class="fila nube">
-        <h3>Nube y herramientas</h3>
-        <ul>
-          <li><img src="assets/img/skills/aws.svg" alt="">AWS</li>
-          <li><img src="assets/img/skills/linux.webp" alt="">Linux</li>
-          <li><img src="assets/img/skills/git.svg" alt="">Git</li>
-          <li><img src="assets/img/skills/github.svg" alt="">GitHub</li>
-        </ul>
-      </div>
-      <div class="fila ia">
-        <h3>IA</h3>
-        <ul>
-          <li><img src="assets/img/skills/claude-code.svg" alt="">Claude Code</li>
-          <li><img src="assets/img/skills/gemini.svg" alt="">Gemini</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="banda sobre-mi" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
-    <h2 id="titulo-sobre-mi">Sobre mí</h2>
-    <div class="ventana credencial">
-      <!-- Para cambiar tu foto: reemplaza assets/img/yo-480.webp y yo-480.jpg -->
-      <picture class="foto">
-        <source srcset="assets/img/yo-480.webp" type="image/webp">
-        <img src="assets/img/yo-480.jpg" alt="Foto de Carlos González Laines" width="480" height="480" loading="lazy">
-      </picture>
-      <div class="datos-ficha">
-        <p class="alias">Laineess</p>
-        <dl>
-          <div><dt>Ubicación</dt><dd>Toluca, México</dd></div>
-          <div><dt>Especialidad</dt><dd>Backend, web, cloud e IA</dd></div>
-          <div><dt>Nivel</dt><dd>Avanzado</dd></div>
-          <div><dt>Entrenador</dt><dd>Nv. 150, ID CGL-001</dd></div>
-        </dl>
-      </div>
-      <dl class="poderes">
-        <div style="--v:92"><dt>Código</dt><dd>92</dd></div>
-        <div style="--v:90"><dt>IA</dt><dd>90</dd></div>
-        <div style="--v:85"><dt>Automatización</dt><dd>85</dd></div>
-        <div style="--v:78"><dt>Datos</dt><dd>78</dd></div>
-      </dl>
-      <p class="historia">Soy Carlos González Laines, ingeniero de software con pasión por el backend, el desarrollo web, la nube y la inteligencia artificial. Me especializo en construir soluciones tecnológicas que combinan programación tradicional con herramientas modernas de IA. Siempre estoy explorando nuevas tecnologías para resolver problemas del mundo real de forma más eficiente, inteligente y escalable.</p>
-    </div>
-
-    <!-- Formación: cada renglón es un tema. Para agregar un curso, copia un <li> -->
-    <div class="ventana formacion" id="formacion">
-      <h3>Formación</h3>
-      <div class="fila uni">
-        <h4>Carrera</h4>
-        <ul><li><b>Ingeniería en Software</b> Universidad Autónoma del Estado de México, de agosto de 2022 a agosto de 2027</li></ul>
-      </div>
-      <div class="fila mongo">
-        <h4>Insignias de MongoDB</h4>
-        <ul class="medallas">
-          <li><a href="https://learn.mongodb.com/courses/schema-design-optimization" target="_blank" rel="noopener">Schema Design Optimization</a></li>
-          <li><a href="https://learn.mongodb.com/courses/schema-design-patterns-and-antipatterns" target="_blank" rel="noopener">Schema Design Patterns and Anti-patterns</a></li>
-          <li><a href="https://learn.mongodb.com/courses/advanced-schema-patterns-and-antipatterns" target="_blank" rel="noopener">Advanced Schema Design Patterns and Anti-patterns</a></li>
-        </ul>
-      </div>
-      <div class="fila cursos">
-        <h4>LinkedIn Learning</h4>
-        <dl>
-          <div><dt>Backend</dt><dd>Domina Spring Boot</dd><dd>Java esencial</dd><dd>Java Concurrency Troubleshooting: Latency and Throughput</dd></div>
-          <div><dt>Datos</dt><dd>MongoDB esencial</dd><dd>Database Foundations: Data Structures</dd></div>
-          <div><dt>Arquitectura</dt><dd>Ruta: Conviértete en especialista en arquitectura de software</dd><dd>Domain-Driven Design</dd><dd>Diseño de sistemas de software esencial</dd><dd>Programming Foundations: Algorithms</dd></div>
-          <div><dt>Cloud</dt><dd>Ruta: Conviértete en administrador cloud</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
+<!-- ==================== CONTACTO: VUELVE A AMANECER ==================== -->
+<div class="cielo madrugada" id="madrugada">
 
   <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
     <div class="contacto-texto">

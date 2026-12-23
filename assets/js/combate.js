@@ -1,7 +1,7 @@
 /* =====================================================================
    Portafolio de Carlos González Laines
    1. Utilidades          5. Efectos de ataque
-   2. Menú y contacto     6. Dibujo del escenario
+   2. Menú y cielos       6. Dibujo del escenario
    3. Lectura de fichas   7. Marcadores y diálogo
    4. Guion por scroll    8. Órdenes: atacar, ver lista, huir
    Los proyectos NO viven aquí: se leen de los <li class="ficha"> del HTML.
@@ -21,7 +21,7 @@ const mod = (n, m) => ((n % m) + m) % m;
 const NOMBRE = $('#a-nombre').textContent;            // nombre de la mascota, viene del HTML
 const azar = n => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
-/* ---------- 2. Menú, contacto y fondo del amanecer ---------- */
+/* ---------- 2. Menú, contacto y cielos de las secciones ---------- */
 const botonMenu = $('#boton-menu'), menu = $('#menu');
 const abreMenu = si => { menu.classList.toggle('abierto', si); botonMenu.setAttribute('aria-expanded', si); botonMenu.textContent = si ? 'Cerrar' : 'Menú'; };
 botonMenu.addEventListener('click', () => abreMenu(!menu.classList.contains('abierto')));
@@ -59,25 +59,34 @@ function tramado(colores, w, h, paradas) {
   g.putImageData(im, 0, 0); return c;
 }
 
-const cielo = $('#cielo'); let urlCielo = '', altoCielo = 0;
-function pintaCielo() {
-  const e = innerWidth > 760 ? 4 : 3, alto = Math.ceil(cielo.offsetHeight / e);
-  if (Math.abs(alto - altoCielo) < 2) return; altoCielo = alto;
-  const c = tramado(['#0b1033', '#111842', '#1a2459', '#2b3a80', '#5a55ab', '#a59fe0', '#dcaede', '#f9b9c3', '#ffd2ab', '#ffebbd'], 240, alto,
-    [0, .16, .34, .48, .6, .7, .77, .83, .88, .92]);
-  const g = c.getContext('2d');
-  for (let i = 0; i < alto / 3.2; i++) {
-    const y = azar(i + .3) ** 1.7 * alto * .56, x = Math.floor(azar(i + 9) * 240), b = azar(i + 5);
-    g.fillStyle = b > .8 ? '#ffffff' : b > .4 ? '#8ea3dc' : '#4d60aa'; g.fillRect(x, Math.floor(y), 1, 1);
-    if (b > .93) { g.fillStyle = '#8ea3dc'; g.fillRect(x - 1, Math.floor(y), 3, 1); g.fillRect(x, Math.floor(y) - 1, 1, 3); g.fillStyle = '#fff'; g.fillRect(x, Math.floor(y), 1, 1); }
+/* La mañana va detrás de Sobre mí y Habilidades; la madrugada, detrás de Contacto */
+const atlas = new Image();
+const FONDOS = [
+  { el: $('#manana'), colores: ['#ffebbd', '#ffd2ab', '#f9b9c3', '#dcaede', '#b3b6ea', '#9cc9ef', '#aee0f3', '#d3f0f0'], paradas: [0, .05, .12, .21, .33, .5, .74, 1], nubes: true },
+  { el: $('#madrugada'), colores: ['#0b1033', '#111842', '#1a2459', '#2b3a80', '#5a55ab', '#a59fe0', '#dcaede', '#f9b9c3', '#ffd2ab', '#ffebbd'], estrellas: .3,
+    // la noche termina justo antes del título, mida lo que mida la pantalla
+    paradas: r => [0, .16, .34, .5, .7, .94].map(x => x * r).concat([.3, .55, .78, 1].map(x => mezcla(r, .82, x))) }
+];
+function pintaCielo(d, forzar) {
+  const e = innerWidth > 760 ? 4 : 3, alto = Math.ceil(d.el.offsetHeight / e), ancho = d.nubes ? Math.ceil(innerWidth / e) : 240;
+  if (!alto || !forzar && Math.abs(alto - (d.alto || 0)) < 2 && ancho === d.ancho) return; d.alto = alto; d.ancho = ancho;
+  const c = tramado(d.colores, ancho, alto, Array.isArray(d.paradas) ? d.paradas : d.paradas(parseFloat(getComputedStyle(d.el).paddingTop) / d.el.offsetHeight)), g = c.getContext('2d');
+  if (d.estrellas) for (let i = 0; i < alto * .3; i++) {
+    const y = Math.floor(azar(i + .3) ** 1.7 * alto * d.estrellas), x = Math.floor(azar(i + 9) * ancho), b = azar(i + 5);
+    g.fillStyle = b > .8 ? '#ffffff' : b > .4 ? '#8ea3dc' : '#4d60aa'; g.fillRect(x, y, 1, 1);
+    if (b > .93) { g.fillStyle = '#8ea3dc'; g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y - 1, 1, 3); g.fillStyle = '#fff'; g.fillRect(x, y, 1, 1); }
+  }
+  if (d.nubes && atlas.naturalWidth) for (let i = 0, y = 14; y < alto - 40; i++, y += 34 + azar(i + 2) * 30) { // nubes: de amanecer arriba, de día abajo
+    const x = Math.round(azar(i + 21) * (ancho + 60) - 80), dia = tramo(y / alto, .1, .4);
+    for (const [q, v] of [[0, 1], [1, dia]]) { g.globalAlpha = v; g.drawImage(atlas, (i % 4) * 120, 2600 + q * 34, 120, 34, x, Math.round(y), 120, 34); } g.globalAlpha = 1;
   }
   c.toBlob(b => {
     if (!b) return; const u = URL.createObjectURL(b);
-    cielo.style.backgroundImage = `url(${u})`; cielo.style.backgroundSize = `${240 * e}px ${alto * e}px`;
-    if (urlCielo) URL.revokeObjectURL(urlCielo); urlCielo = u;
+    d.el.style.backgroundImage = `url(${u})`; d.el.style.backgroundSize = `${ancho * e}px ${alto * e}px`;
+    if (d.url) URL.revokeObjectURL(d.url); d.url = u;
   });
 }
-new ResizeObserver(pintaCielo).observe(cielo);
+for (const d of FONDOS) new ResizeObserver(() => pintaCielo(d)).observe(d.el);
 
 /* ---------- 3. Lectura de fichas ---------- */
 const fichas = $$('.ficha');
@@ -109,19 +118,17 @@ lista.addEventListener('click', e => { if (e.target === lista) lista.close(); })
 /* Marca la sección visible en el menú */
 const enlaces = $$('.menu a');
 const marcaMenu = id => enlaces.forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-const vistas = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) marcaMenu(e.target.id); }), { rootMargin: '-45% 0px -45% 0px' });
-$$('#habilidades,#sobre-mi,#contacto').forEach(s => vistas.observe(s));
+const vistas = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) marcaMenu(e.target.id === 'mundo' ? 'proyectos' : e.target.id); }), { rootMargin: '-45% 0px -45% 0px' });
+$$('#inicio,#sobre-mi,#habilidades,#mundo,#contacto').forEach(s => vistas.observe(s));
 
-if (!raiz.classList.contains('juego')) { // versión sin movimiento: aquí termina
-  const m = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) marcaMenu('proyectos'); }), { rootMargin: '-45% 0px -45% 0px' });
-  m.observe($('#fichas')); return;
-}
+if (!raiz.classList.contains('juego')) return;       // versión sin movimiento: aquí termina
 
 /* ---------- 4. Guion: todo el combate es función del scroll ---------- */
 const mundo = $('#mundo'), escena = $('#escena'), lienzo = $('#lienzo'), g = lienzo.getContext('2d', { alpha: false });
 // duración de cada momento, en pantallas de scroll
-const T = { entra: .24, turno: .21, cae: .1, ficha: .5, sale: .1 };
-const INICIO = .74;                               // el primer rival entra mientras se va la portada
+const T = { entra: .24, turno: .27, cae: .12, ficha: .5, sale: .1 };
+const INICIO = .74;                               // antes del primer rival, la mascota llega y da media vuelta
+const LLEGADA = .54;                              // parte de esa llegada que ocurre mientras el valle se va descubriendo
 let S = 1, total = 1;                             // alto de pantalla y largo del recorrido
 let cursor = INICIO;
 for (const c of combates) {
@@ -129,15 +136,23 @@ for (const c of combates) {
   c.tFicha = c.tCae + T.cae; c.t1 = c.tFicha + T.ficha; cursor = c.t1;
 }
 total = cursor + .28;
-// paradas del botón «Atacar»: presentación, cada turno y la ficha
-const paradas = combates.flatMap(c => [c.tTurnos - .008, ...c.turnos.map((_, j) => c.tTurnos + (j + .93) * T.turno).slice(0, -1), c.tFicha + T.ficha * .42]);
-// hora del día por combate: 0 amanecer, 1 día, 2 tarde, 3 ocaso, 4 noche
-// cámara, en anchos de pantalla: distancia entre rivales, deriva durante el combate y paseo de la portada
+// paradas del botón, como en un juego de turnos: aparece el rival, termina la ronda (tu ataque y su respuesta) y la ficha
+const paradas = combates.flatMap(c => [c.tTurnos - .008, ...c.turnos.map((_, j) => j).filter(j => j < c.turnos.length - 1 && c.turnos[j + 1].quien === 'propio').map(j => c.tTurnos + (j + .98) * T.turno), c.tFicha + T.ficha * .42]);
+// ritmo del botón: cuánto dura cada momento, en milisegundos. Para un combate más lento o más rápido, cambia estos números
+const RITMO = { llegada: 3200, entra: 2300, turno: 2700, respiro: 450, cae: 1100, ficha: 700, seVa: 600 };
+const tramos = [{ a: 0, b: INICIO, ms: RITMO.llegada }, ...combates.flatMap(c => [
+  { a: c.t0, b: c.tTurnos, ms: RITMO.entra },
+  ...c.turnos.map((_, j) => ({ a: c.tTurnos + j * T.turno, b: c.tTurnos + (j + 1) * T.turno, ms: RITMO.turno, pausa: RITMO.respiro })),
+  { a: c.tCae, b: c.tFicha, ms: RITMO.cae, pausa: RITMO.respiro },
+  { a: c.tFicha, b: c.tFicha + T.ficha * .42, ms: RITMO.ficha }, { a: c.tFicha + T.ficha * .42, b: c.t1, ms: RITMO.seVa }
+])];
+// cámara, en anchos de pantalla: distancia entre rivales, deriva durante el combate y paseo de la llegada
 const PASO = 1.28, DERIVA = .05, PASEO = .22;
-const HORAS = [.45, 1, 1.3, 1.9, 2.35, 3, 3.4, 4];
+// hora del día por combate: 0 amanecer, 1 día, 2 tarde, 3 ocaso, 4 noche
+const HORAS = [1, 1.15, 1.5, 1.95, 2.4, 3, 3.45, 4], HORA_LLEGADA = .75;
 
 function estado(p) {
-  const e = { p, portada: topar(p / .8), c: null, fase: 'portada', f: 0, turno: null, j: 0 };
+  const e = { p, c: null, fase: 'llegada', f: 0, turno: null, j: 0 };
   let c = null; for (const x of combates) if (p >= x.t0) c = x;
   if (c) {
     e.c = c;
@@ -153,7 +168,7 @@ function estado(p) {
   e.cam += PASEO * topar(p / INICIO);
   // hora del día
   const x = c ? c.i + topar((p - c.t0) / (c.t1 - c.t0)) : p / INICIO - 1;
-  const h = i => i < 0 ? 0 : HORAS[Math.min(7, i)];
+  const h = i => i < 0 ? HORA_LLEGADA : HORAS[Math.min(7, i)];
   e.hora = mezcla(h(Math.floor(x - .5)), h(Math.floor(x - .5) + 1), topar(mod(x - .5, 1)));
   // vidas
   e.vidaR = 1; e.vidaA = 1;
@@ -284,7 +299,7 @@ const EFECTOS = {
 const ATLAS = { volcan: [0, 460, 116], bosque: [580, 512, 46], pueblo: [810, 640, 64], maguey: [1130, 640, 44], suelo: [1350, 640, 130], tule: [2000, 720, 120], nube: [2600, 480, 34], platE: [2770, 142, 38], platA: [2960, 164, 42] };
 const CIELOS = ['#7c8fd9 #a59fe0 #dcaede #f9b9c3 #ffd2ab #ffebbd', '#3f9be0 #5fb2e8 #86caef #aee0f3 #d3f0f0 #f2fae4', '#4e9bcb #7fb9cc #bfd3b8 #f0dba0 #ffc877 #ffae5c', '#3b2f7a #6a3b8e #a84690 #e25c78 #ff8a62 #ffc069', '#0b1033 #111842 #1a2459 #263478 #364792 #4d60aa'].map(s => s.split(' '));
 const SUELOS = ['#6fb585 #86c78e #9ad697 #7cc08a #62a97f #4b9275', '#73be6f #8fd078 #abdf85 #88cd76 #67b56c #4b9c62', '#aeb858 #c6c464 #dbcf6e #bcbe60 #98ad58 #768f4e', '#75597f #8a6383 #9f6e87 #83607f #665078 #4b426f', '#1b3060 #213a68 #294472 #20386a #182c57 #112145'].map(s => s.split(' '));
-const atlas = new Image(), deEspaldas = new Image(), deFrente = new Image();
+const deEspaldas = new Image(), deFrente = new Image();
 let cielos = [], suelos = [], horA = 0, horB = 0, posa = 0, posaX = 0, pies = 0, piesBajo = 0, movil = false, estrellas = [];
 const blancos = new Map();
 const silueta = im => { if (!blancos.has(im)) { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const q = c.getContext('2d'); q.drawImage(im, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#fff'; q.fillRect(0, 0, c.width, c.height); blancos.set(im, c); } return blancos.get(im); };
@@ -314,20 +329,21 @@ function mideMarcadores() {                       // se repite cuando el navegad
 }
 function mide() {
   const w = escena.clientWidth, h = escena.clientHeight; S = h; movil = w <= 760;
-  mundo.style.height = Math.round(total * S + S) + 'px';
+  mundo.style.height = Math.round((total - LLEGADA) * S + S) + 'px';
   k = Math.max(2, Math.min(Math.round(h / 215), Math.floor(w / 185))); if (movil && h < 480) k = 2;
   W = w / k; H = h / k; lienzo.width = w; lienzo.height = h; g.imageSmoothingEnabled = false;
   horA = Math.round(H * (movil ? .72 : .7)); horB = Math.round(H * (movil ? .4 : .51));
   mideMarcadores();
   // en la portada posa parado y se acomoda para que ni el texto ni los botones lo tapen
   const fin = ($('.acciones').getBoundingClientRect().bottom - $('#inicio').getBoundingClientRect().top) / k, lado = $('.saludo-inicial').getBoundingClientRect().right / k;
-  posa = movil ? topar(Math.ceil(fin) + 104, H - 24, H + 64) : H - 12;
+  const Hv = Math.min(S, innerHeight) / k;          // alto que de verdad se ve en celular con la barra del navegador
+  posa = movil ? topar(Math.ceil(fin) + 104, Hv - 24, Hv + 64) : Hv - 12;
   posaX = movil ? W * .73 : posa - 99 > fin ? W * .66 : Math.min(W - 50, Math.max(W * .66, lado + 54));
   cielos = CIELOS.map(c => tramado(c, 4, horA)); suelos = SUELOS.map(c => tramado(c, 4, Math.ceil(H - horB)));
   cielos = cielos.map(c => { const o = document.createElement('canvas'); o.width = Math.ceil(W); o.height = c.height; const q = o.getContext('2d'); q.fillStyle = q.createPattern(c, 'repeat-x'); q.fillRect(0, 0, o.width, o.height); return o; });
   suelos = suelos.map(c => { const o = document.createElement('canvas'); o.width = Math.ceil(W); o.height = c.height; const q = o.getContext('2d'); q.fillStyle = q.createPattern(c, 'repeat-x'); q.fillRect(0, 0, o.width, o.height); return o; });
   estrellas = Array.from({ length: Math.round(W * horB / 520) }, (_, i) => [Math.floor(azar(i + .5) * W), Math.floor(azar(i + 40) ** 1.4 * horB * .8), azar(i + 80)]);
-  $('#proyectos').style.top = Math.round(combates[0].tTurnos * S) - 0 + 'px';
+  $('#proyectos').style.top = Math.round((combates[0].tTurnos - LLEGADA) * S) + 'px';
   mundo.append($('#proyectos')); // el ancla vive en el recorrido, no en la escena fija
 }
 
@@ -349,8 +365,11 @@ function criatura(im, x, y, o = {}) {             // x al centro, y en los pies
 const destello = (x, y, v) => { const l = Math.round(v * 5); if (l < 1) return; cuadro(x - l, y, l * 2 + 1, 1, B); cuadro(x, y - l, 1, l * 2 + 1, B); if (l > 2) cuadro(x - 1, y - 1, 3, 3, B); };
 const sombra = (x, y, w, a) => { g.fillStyle = `rgba(27,22,54,${a})`; for (let d = -3; d <= 3; d++) { const l = Math.round(w / 2 * Math.sqrt(1 - (d / 3.6) ** 2)); g.fillRect(Math.round((x - l) * k), Math.round((y + d) * k), l * 2 * k, k); } };
 
+function dibujaInicio(q, ms) {                    // portada: el valle al amanecer, con un poco de paralaje al bajar
+  const e = { inicio: true, p: 0, q, c: null, fase: 'inicio', turno: null, vencidos: 0, hora: q * .3, cam: q * PASEO }; dibuja(e, ms);
+}
 function dibuja(e, ms) {
-  const s = ms / 1000, hora = e.hora, baja = suave(topar(e.p / INICIO)), hor = mezcla(horA, horB, baja), cam = e.cam * W, dh = hor - horB;
+  const s = ms / 1000, hora = e.hora, baja = e.inicio ? e.q * .3 : mezcla(.5, 1, suave(tramo(e.p, LLEGADA - 1, INICIO))), hor = mezcla(horA, horB, baja), cam = e.cam * W, dh = hor - horB;
   // cielo
   porHora(hora, q => g.drawImage(cielos[q], 0, 0, cielos[q].width, horA, 0, Math.round((hor - horA) * k), cielos[q].width * k, horA * k));
   const noche = tramo(hora, 2.9, 3.8);
@@ -374,12 +393,13 @@ function dibuja(e, ms) {
 
   // --- combate ---
   const xR = W * (movil ? .69 : .68), yR = hor + (movil ? 38 : 26), late = Math.floor(s * 1.7) % 2;
-  const camina = e.c ? (e.fase === 'entra' ? 1 : 0) : tramo(e.p, .02, .3) * (1 - tramo(e.p, .66, .74)) ;
-  let xA = mezcla(posaX, W * (movil ? .25 : .245), suave(topar(e.p / (INICIO + .1)))), yA = mezcla(H + 4 + (movil ? 90 * suave(tramo(e.p, .44, .62)) : 0), pies, suave(tramo(e.p, INICIO - .04, INICIO + .16)));
+  const camina = e.inicio ? 0 : e.c ? (e.fase === 'entra' ? 1 : 0) : tramo(e.p, .02, .3) * (1 - tramo(e.p, .66, .74));
+  let xA = mezcla(e.inicio ? posaX : W * (movil ? .7 : .62), W * (movil ? .25 : .245), suave(topar(e.p / (INICIO + .1)))), yA = mezcla(H + 4, pies, suave(tramo(e.p, INICIO - .04, INICIO + .16)));
   const leyendo = e.fase === 'ficha' ? suave(tramo(e.f, .02, .14)) * (1 - suave(tramo(e.f, .86, .98))) : 0, agacha = e.c ? e.c.agacha * leyendo : 0;
   if (e.c && e.c.tapa) yA = mezcla(yA, piesBajo, leyendo);
+  yA += Math.max(0, e.p - total) * H * 2.2;               // al terminar se despide por abajo
   const mano = { x: xA + 46, y: yA - 50 };
-  for (const c of combates) {
+  if (!e.inicio) for (const c of combates) {
     const x = xR + ((c.i + 1) * PASO + c.i * DERIVA + PASEO) * W - cam; if (x < -90 || x > W + 90) continue;
     const act = e.c === c, cy = yR; pieza('platE', x - 71, cy - 22, hora);
     if (c.i < e.vencidos || !c.img.naturalWidth) continue;
@@ -395,11 +415,11 @@ function dibuja(e, ms) {
     c.pos = { x: x + dx, y: y - c.img.naturalHeight * .5 };
     if (act && e.fase === 'cae') for (let n = 0; n < 10; n++) { const o = topar(e.f * 1.3 - .1 - azar(n) * .2); if (o > 0 && o < 1) { const v = (1 - o) * 7; cuadro(x - 44 + azar(n + 4) * 88 - v / 2, cy - o * 14 * azar(n + 2) - v / 2, v, v, n % 2 ? B : '#e6e9f6'); } }
   }
-  // la mascota posa de frente en la portada, camina hacia la cámara, da media vuelta y pelea de espaldas
+  // la mascota posa de frente en el inicio; al llegar a Proyectos camina hacia la cámara, da media vuelta y pelea de espaldas
   {
     let dx = 0, dy = 0, blanco = 0; const salto = camina * Math.abs(Math.sin(e.cam * 26)) * 4, giro = tramo(e.p, .3, .44), ancho = Math.max(.07, Math.abs(Math.cos(giro * Math.PI))), respira = late === 0 && !camina;
     if (giro < .5) {
-      const y = mezcla(posa, H + 20, suave(tramo(e.p, .06, .37)));
+      const y = e.inicio ? posa : mezcla(H - (movil ? 24 : 12), H + 20, suave(tramo(e.p, .06, .37)));
       sombra(xA, y - 2, 74 * ancho, .3); criatura(deFrente, xA, y - salto, { ancho, respira });
       if (!camina) { const c = s % 4.4; destello(xA - 23, y - 80, Math.sin(tramo(c, .6, 1.1) * Math.PI)); destello(xA + 4, y - 27, Math.sin(tramo(c, 2.6, 3.1) * Math.PI)); }
     } else {
@@ -419,13 +439,13 @@ function dibuja(e, ms) {
 }
 
 /* ---------- 7. Marcadores y diálogo ---------- */
-const ui = { rival: $('#m-rival'), propio: $('#m-propio'), consola: $('#consola'), hud: $('#hud'), nombre: $('#r-nombre'), nivel: $('#r-nivel'), tipo: $('#r-tipo'), vr: $('#r-vida'), va: $('#a-vida'), cuenta: $('#cuenta'), avance: $('#avance'), portada: $('.inicio-texto'), baja: $('#baja'), dialogo: $('#dialogo'), atacar: $('#b-atacar'), letrero: $('.letrero') };
+const ui = { rival: $('#m-rival'), propio: $('#m-propio'), consola: $('#consola'), hud: $('#hud'), nombre: $('#r-nombre'), nivel: $('#r-nivel'), tipo: $('#r-tipo'), vr: $('#r-vida'), va: $('#a-vida'), cuenta: $('#cuenta'), avance: $('#avance'), dialogo: $('#dialogo'), atacar: $('#b-atacar'), letrero: $('.letrero') };
 ui.avance.append(...combates.map(() => document.createElement('i')));
 const ultimo = {}; const cambia = (id, v, fn) => { if (ultimo[id] !== v) { ultimo[id] = v; fn(v); } };
 const pasos = v => Math.ceil(v * 48) / 48;
 const barra = (el, v) => { el.style.transform = `scaleX(${v})`; el.className = v > .5 ? '' : v > .2 ? 'media' : 'critica'; };
 let texto = '', letra = 0, relojTexto = 0;
-function dice(t) { if (t === texto) return; texto = t; letra = 0; clearInterval(relojTexto); relojTexto = setInterval(() => { letra += 2; ui.dialogo.textContent = texto.slice(0, letra); if (letra >= texto.length) clearInterval(relojTexto); }, 22); }
+function dice(t) { if (t === texto) return; letra = t.startsWith(texto) ? Math.min(letra, texto.length) : 0; texto = t; clearInterval(relojTexto); relojTexto = setInterval(() => { letra++; ui.dialogo.textContent = texto.slice(0, letra); if (letra >= texto.length) clearInterval(relojTexto); }, 20); }
 
 function marcadores(e) {
   const c = e.c, viva = c && (e.fase === 'turno' || e.fase === 'cae' || (e.fase === 'entra' && e.f > .72)), pelea = e.p > INICIO - .06;
@@ -433,8 +453,6 @@ function marcadores(e) {
   if (c) cambia('quien', c.i, () => { ui.nombre.textContent = c.enemigo; ui.nivel.textContent = 'Nv. ' + c.nivel; ui.tipo.textContent = c.tipo; });
   cambia('vr', pasos(e.vidaR), v => barra(ui.vr, v)); cambia('va', pasos(e.vidaA), v => barra(ui.va, v));
   cambia('n', e.vencidos, v => { ui.cuenta.textContent = v; [...ui.avance.children].forEach((x, i) => x.classList.toggle('listo', i < v)); });
-  cambia('portada', Math.round((1 - tramo(e.p, .2, .5)) * 20) / 20, v => { ui.portada.style.opacity = v; ui.portada.style.visibility = v ? '' : 'hidden'; });
-  cambia('aviso', e.p > .04, v => { ui.baja.style.visibility = v ? 'hidden' : ''; });
   // letrero de zona
   cambia('letrero', Math.round(campana(e.p, INICIO - .16, INICIO - .04, INICIO + .17) * 40) / 40, v => ui.letrero.style.setProperty('--baja', v));
   // ficha
@@ -443,7 +461,7 @@ function marcadores(e) {
   if (c) cambia('ver', c.i + ':' + Math.round(v * 50), () => { c.el.style.setProperty('--ver', Math.round(v * 50) / 50); c.el.style.pointerEvents = v > .5 ? '' : 'none'; });
   cambia('conficha', v > .3 && c.tapa, x => ui.hud.classList.toggle('con-ficha', x));
   cambia('conpropio', v > .3 && c.tapaPropio, x => ui.hud.classList.toggle('sin-propio', x));
-  cambia('orden', e.fase === 'ficha' || e.fase === 'fin' ? (c && c.i === combates.length - 1 ? 'Terminar' : 'Siguiente') : 'Atacar', x => { ui.atacar.textContent = x; });
+  cambia('orden', jugada ? 'Acelerar' : e.fase === 'ficha' || e.fase === 'fin' ? (c && c.i === combates.length - 1 ? 'Terminar' : 'Siguiente') : 'Atacar', x => { ui.atacar.textContent = x; ui.atacar.classList.toggle('principal', x !== 'Acelerar'); });
   if (!c || (c.i === 0 && e.fase === 'entra' && e.f <= .3)) return dice(`${NOMBRE} entra al valle. Algo se mueve entre los magueyes…`);
   if (e.fase === 'entra') { if (e.f > .3) dice(c.intro); }
   else if (e.fase === 'turno') { const q = e.turno.quien === 'propio' ? NOMBRE : c.enemigo; dice(`${q} usó ${e.turno.nombre}.` + (e.f > .55 ? ` ${e.turno.remate}` : '')); }
@@ -451,57 +469,80 @@ function marcadores(e) {
 }
 
 /* ---------- 8. Órdenes y desplazamiento ---------- */
-let viaje = 0;
-const enPantallas = () => (scrollY - mundo.offsetTop) / S;
-function viajaA(p, ms = 850) {                    // recorre el guion hasta una parada
-  cancelAnimationFrame(viaje); const y0 = scrollY, y1 = mundo.offsetTop + p * S, t0 = performance.now();
-  const paso = t => { const f = topar((t - t0) / ms); scrollTo({ top: mezcla(y0, y1, suave(f)), behavior: 'instant' }); if (f < 1) viaje = requestAnimationFrame(paso); }; viaje = requestAnimationFrame(paso);
+const enPantallas = () => (scrollY - mundo.offsetTop) / S + LLEGADA;
+const yP = p => mundo.offsetTop + (p - LLEGADA) * S;
+/* El botón «juega» el guion: avanza a velocidad constante, momento por momento, hasta la siguiente parada.
+   Si se vuelve a presionar mientras corre, acelera; si la persona se desplaza por su cuenta, se detiene. */
+let jugada = null;
+function juega(desde, hasta) {
+  const pasosJ = [];
+  for (const t of tramos) {
+    const a = Math.max(t.a, desde), b = Math.min(t.b, hasta); if (b <= a) continue;
+    pasosJ.push({ a, b, ms: t.ms * (b - a) / (t.b - t.a) }); if (t.pausa && b === t.b && b < hasta) pasosJ.push({ a: b, b, ms: t.pausa });
+  }
+  jugada = { pasos: pasosJ, n: 0, t: 0, vel: 1 }; sucio = true;
 }
-for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, e => { if (ev !== 'keydown' || /^(Arrow|Page|Home|End| )/.test(e.key)) cancelAnimationFrame(viaje); }, { passive: true });
+function avanzaJugada(dt) {
+  jugada.t += dt * jugada.vel;
+  while (jugada.n < jugada.pasos.length && jugada.t >= jugada.pasos[jugada.n].ms) { jugada.t -= jugada.pasos[jugada.n].ms; jugada.n++; }
+  const q = jugada.pasos[jugada.n], p = q ? mezcla(q.a, q.b, jugada.t / q.ms) : jugada.pasos.at(-1).b;
+  suavizado = p; scrollTo({ top: yP(p), behavior: 'instant' }); if (!q) jugada = null; sucio = true;
+}
+const detiene = () => { if (jugada) { jugada = null; sucio = true; } };
+addEventListener('wheel', detiene, { passive: true }); addEventListener('touchmove', detiene, { passive: true });
+addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End)/.test(e.key) || e.key === ' ' && !e.target.closest('button')) detiene(); });
 
 const cortina = $('#cortina');
-function saltaA(y, foco) {                        // transición de pantalla y salto directo
-  cancelAnimationFrame(viaje); cortina.classList.add('cerrada');
+function saltaA(y, foco, despues) {               // transición de pantalla y salto directo
+  detiene(); cortina.classList.add('cerrada');
   setTimeout(() => { scrollTo({ top: typeof y === 'function' ? y() : y, behavior: 'instant' }); suavizado = enPantallas(); if (foco) { foco.setAttribute('tabindex', '-1'); foco.focus({ preventScroll: true }); }
-    requestAnimationFrame(() => requestAnimationFrame(() => { cortina.classList.add('abriendo'); cortina.classList.remove('cerrada'); setTimeout(() => cortina.classList.remove('abriendo'), 260); })); }, 250);
+    requestAnimationFrame(() => requestAnimationFrame(() => { cortina.classList.add('abriendo'); cortina.classList.remove('cerrada'); setTimeout(() => { cortina.classList.remove('abriendo'); if (despues) despues(); }, 260); })); }, 250);
 }
-const irAlCombate = (i, ficha = true) => saltaA(() => mundo.offsetTop + (ficha ? combates[i].tFicha + T.ficha * .42 : combates[i].tTurnos - .008) * S);
-const yDe = id => () => { if (id === 'inicio') return 0; if (id === 'proyectos') return mundo.offsetTop + (combates[0].tTurnos - .008) * S; const el = document.getElementById(id); return el.getBoundingClientRect().top + scrollY - (el.tagName === 'SECTION' ? 0 : 88); };
+const irAlCombate = i => saltaA(() => yP(combates[i].tFicha + T.ficha * .42));
+const irAProyectos = () => saltaA(() => yP(LLEGADA - .12), null, () => juega(LLEGADA - .12, paradas[0])); // la mascota llega y aparece el primer rival
+const yDe = id => () => { if (id === 'inicio') return 0; if (id === 'proyectos') return yP(paradas[0]); const el = document.getElementById(id); return el.getBoundingClientRect().top + scrollY - (el.tagName === 'SECTION' ? 0 : 88); };
 
 ui.atacar.addEventListener('click', () => {
+  if (jugada) { jugada.vel = 3.5; return; }
   const p = enPantallas(), s = paradas.find(x => x > p + .03);
-  if (s) viajaA(s, Math.min(1800, 500 + (s - p) * 2400)); else saltaA(yDe('habilidades'), $('#titulo-habilidades'));
+  if (s) juega(p, s); else saltaA(yDe('contacto'), $('#titulo-contacto'));
 });
-$('#b-huir').addEventListener('click', () => saltaA(yDe('habilidades'), $('#titulo-habilidades')));
+$('#b-huir').addEventListener('click', () => saltaA(yDe('contacto'), $('#titulo-contacto')));
 $('#b-lista').addEventListener('click', () => lista.showModal());
 
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey) return; const id = a.hash.slice(1), i = fichas.findIndex(f => f.id === id);
   if (i < 0 && !document.getElementById(id)) return; e.preventDefault(); abreMenu(false); try { history.replaceState(null, '', a.hash); } catch { /* vista previa aislada */ }
-  if (i >= 0) irAlCombate(i); else if (id === 'proyectos' && enPantallas() < .5) viajaA(combates[0].tTurnos - .008, 1500); else saltaA(yDe(id), id === 'inicio' ? null : $('h2', document.getElementById(id)));
+  if (i >= 0) irAlCombate(i); else if (id === 'proyectos') irAProyectos(); else saltaA(yDe(id), id === 'inicio' ? null : $('h2', document.getElementById(id)));
 });
 // con teclado: al enfocar el enlace de una ficha, el combate salta a ella
-fichas.forEach((f, i) => f.addEventListener('focusin', () => { const p = enPantallas(), c = combates[i]; if (p < c.tFicha + .08 || p > c.t1 - .1) { scrollTo({ top: mundo.offsetTop + (c.tFicha + T.ficha * .42) * S, behavior: 'instant' }); suavizado = enPantallas(); } }));
+fichas.forEach((f, i) => f.addEventListener('focusin', () => { const p = enPantallas(), c = combates[i]; if (p < c.tFicha + .08 || p > c.t1 - .1) { detiene(); scrollTo({ top: yP(c.tFicha + T.ficha * .42), behavior: 'instant' }); suavizado = enPantallas(); } }));
 
-function alHash() { escena.scrollLeft = escena.scrollTop = 0; const id = location.hash.slice(1); if (!id) return; const i = fichas.findIndex(f => f.id === id); if (i >= 0) scrollTo({ top: mundo.offsetTop + (combates[i].tFicha + T.ficha * .42) * S, behavior: 'instant' }); else if (document.getElementById(id)) scrollTo({ top: yDe(id)(), behavior: 'instant' }); suavizado = enPantallas(); }
+function alHash() { escena.scrollLeft = escena.scrollTop = 0; const id = location.hash.slice(1); if (!id) return; const i = fichas.findIndex(f => f.id === id); if (i >= 0) scrollTo({ top: yP(combates[i].tFicha + T.ficha * .42), behavior: 'instant' }); else if (document.getElementById(id)) scrollTo({ top: yDe(id)(), behavior: 'instant' }); suavizado = enPantallas(); }
 addEventListener('hashchange', alHash);
 
 /* ---------- Bucle: sigue al scroll con suavidad y descansa cuando nada cambia ---------- */
-let suavizado = 0, previo = 0, antes = 0, sucio = true, visible = true, listo = false;
+let suavizado = 0, previo = 0, antes = 0, sucio = true, listo = false, qInicio = 0;
+const enVista = new Set();                        // el valle solo se dibuja cuando se ve el inicio o el combate
+const inicio = $('#inicio');
 function cuadroNuevo(ms) {
-  requestAnimationFrame(cuadroNuevo); const dt = Math.min(60, ms - antes); antes = ms; if (!visible || !listo) return;
-  const meta = topar(enPantallas(), 0, total + .02), d = meta - suavizado; if (Math.abs(d) > .0006) { suavizado += d * (Math.abs(d) > 2 ? 1 : 1 - Math.exp(-dt * .015)); sucio = true; } else suavizado = meta;
+  requestAnimationFrame(cuadroNuevo); const dt = Math.min(60, ms - antes); antes = ms; if (!listo || !enVista.size) return;
+  if (enVista.has(inicio)) {
+    const q = topar(scrollY / S), d = q - qInicio; if (Math.abs(d) > .0006) { qInicio += d * (1 - Math.exp(-dt * .015)); sucio = true; } else qInicio = q;
+    if (!sucio && ms - previo < 80) return; previo = ms; sucio = false; dibujaInicio(qInicio, ms); return;
+  }
+  if (jugada) avanzaJugada(dt);
+  else { const meta = topar(enPantallas(), LLEGADA - 1, total + 1), d = meta - suavizado; if (Math.abs(d) > .0006) { suavizado += d * (Math.abs(d) > 2 ? 1 : 1 - Math.exp(-dt * .015)); sucio = true; } else suavizado = meta; }
   if (!sucio && ms - previo < 80) return; previo = ms; sucio = false;
   const e = estado(suavizado); dibuja(e, ms); marcadores(e);
-  if (scrollY < mundo.offsetTop + total * S + S * .5) cambia('menu', e.p > INICIO * .6 ? 'proyectos' : 'inicio', marcaMenu); else ultimo.menu = null;
 }
-new IntersectionObserver(l => { visible = l[0].isIntersecting; }).observe(mundo);
+{ const o = new IntersectionObserver(l => { l.forEach(e => enVista[e.isIntersecting ? 'add' : 'delete'](e.target)); lienzo.style.visibility = enVista.size ? '' : 'hidden'; sucio = true; }); o.observe(inicio); o.observe(mundo); }
 addEventListener('resize', () => { if (listo) { mideMarcadores(); sucio = true; } });
 let anchoPrevio = 0, altoPrevio = 0;
-new ResizeObserver(() => { const w = escena.clientWidth, h = escena.clientHeight; if (w === anchoPrevio && h === altoPrevio) return; const p = suavizado, dentro = listo && enPantallas() > .02 && enPantallas() < total; anchoPrevio = w; altoPrevio = h; mide(); if (dentro) scrollTo({ top: mundo.offsetTop + p * S, behavior: 'instant' }); sucio = true; }).observe(escena);
+new ResizeObserver(() => { const w = escena.clientWidth, h = escena.clientHeight; if (w === anchoPrevio && h === altoPrevio) return; const p = suavizado, dentro = listo && enPantallas() > LLEGADA && enPantallas() < total; anchoPrevio = w; altoPrevio = h; mide(); if (dentro) scrollTo({ top: yP(p), behavior: 'instant' }); sucio = true; }).observe(escena);
 
 const carga = (im, src) => new Promise((si, no) => { im.onload = si; im.onerror = no; if (src) im.src = src; else if (im.complete) im.naturalWidth ? si() : no(); });
 Promise.all([carga(atlas, 'assets/img/escena/paisaje.png'), carga(deEspaldas, 'assets/img/criaturas/lagarto-espalda.png'), carga(deFrente, 'assets/img/criaturas/lagarto-frente.png'), ...combates.map(c => carga(c.img)), document.fonts ? document.fonts.ready : 0])
-  .then(() => { mide(); listo = true; suavizado = enPantallas(); alHash(); requestAnimationFrame(cuadroNuevo); })
+  .then(() => { mide(); listo = true; suavizado = enPantallas(); qInicio = topar(scrollY / S); alHash(); requestAnimationFrame(ms => { cuadroNuevo(ms); raiz.classList.add('listo'); }); FONDOS.forEach(d => pintaCielo(d, true)); })
   .catch(() => { raiz.classList.remove('juego'); mundo.style.height = ''; });
 })();
