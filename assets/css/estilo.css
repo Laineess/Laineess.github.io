@@ -2,7 +2,7 @@
    Portafolio de Carlos González Laines
    Un día en el valle de Toluca: amanece en el inicio, es de mañana en
    sobre mí y habilidades, el combate va del mediodía a la noche,
-   los eventos son nocturnos y vuelve a amanecer en contacto.
+   la huella digital es de noche y vuelve a amanecer en contacto.
    ===================================================================== */
 
 @font-face{font-family:'Jersey 10';src:url(../fonts/jersey-10.woff2) format('woff2');font-display:swap}
@@ -65,6 +65,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .menu a[aria-current]{color:var(--rosa)}
 .boton-menu{display:none}
 @media(hover:hover){.menu a:hover{background:var(--maiz)}}
+@media(min-width:761px) and (max-width:900px){.menu a{padding-inline:9px}}
 
 @media(max-width:760px){
   .barra{inset:12px 16px auto}
@@ -231,7 +232,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 
 /* =====================================================================
-   LA MAÑANA (sobre mí y habilidades) Y LA NOCHE (eventos y contacto)
+   LA MAÑANA (sobre mí y habilidades) Y LA NOCHE (huella digital y contacto)
    ===================================================================== */
 .cielo{position:relative;z-index:2;box-shadow:0 -4px 0 var(--tinta),0 4px 0 var(--tinta);image-rendering:pixelated}
 .manana{padding-bottom:clamp(96px,12vw,150px);background:#d3f0f0 linear-gradient(#ffebbd,#ffd2ab 5%,#f9b9c3 12%,#dcaede 21%,#b3b6ea 33%,#9cc9ef 50%,#aee0f3 74%,#d3f0f0)}
@@ -292,8 +293,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .uni{--c:#4b4672}.mongo{--c:#1f7f49}.cursos{--c:#2f66c4}
 @media(max-width:760px){.formacion{padding:18px 18px 8px}.formacion>h3{font-size:44px}.formacion .fila ul,.formacion .fila dl{padding-top:2px}.formacion .fila dl{grid-template-columns:1fr}}
 
-/* eventos y concursos */
-.eventos{color:#fff;padding-bottom:32vh;padding-bottom:32svh}
+/* huella digital: eventos, concursos y comunidades */
+.huella{color:#fff;padding-bottom:32vh;padding-bottom:32svh}
 .torneos{display:grid;gap:36px;margin:36px 4px 0}
 .evento{color:var(--tinta);display:grid;grid-template-columns:minmax(0,1fr)}
 .evento-texto{padding:28px 32px 26px}
@@ -305,19 +306,24 @@ button{font:inherit;color:inherit;cursor:pointer}
   box-shadow:0 calc(var(--px)*-1) 0 var(--tinta),0 var(--px) 0 var(--tinta),calc(var(--px)*-1) 0 0 var(--tinta),var(--px) 0 0 var(--tinta),inset 0 calc(var(--px)*-1) 0 #dba520}
 .recompensa b{display:block;font-weight:400;font-size:20px;color:#5c3d00;margin-bottom:3px}
 .evento-datos{margin-top:24px}
-.evento-datos div{display:grid;grid-template-columns:150px 1fr;gap:4px 18px;padding:10px 0 11px;border-top:4px dotted var(--sombra);line-height:1.4}
+.evento-datos div{display:grid;grid-template-columns:150px 1fr;gap:0 18px;padding:10px 0 11px;border-top:4px dotted var(--sombra);line-height:1.4}
 .evento-datos dt{font:400 22px/1.1 var(--juego)}
-.podio{position:relative;min-height:492px;overflow:hidden;background:var(--arte,none) 50% 100%/450px 786px no-repeat,linear-gradient(#1a2459,#2b3a80 60%,#3b4da0);image-rendering:pixelated}
+.podio{position:relative;min-height:492px;overflow:hidden;background:var(--arte,none) 50% 100%/1380px 786px no-repeat,linear-gradient(#1a2459,#2b3a80 60%,#3b4da0);image-rendering:pixelated}
 .podio img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:auto}
-.prensa{padding:20px 32px 28px;border-top:4px solid var(--tinta);background:var(--papel-2)}
-.prensa h4{margin:0;font:400 30px/1 var(--titulo)}
-.prensa ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 28px;margin-top:12px}
-.prensa a{display:block;line-height:1.35;text-decoration-color:#9aa0c4;text-decoration-thickness:2px;text-underline-offset:3px}
-.prensa a:hover{text-decoration-color:currentColor}
-.prensa b{display:block;font:400 22px/1.15 var(--juego)}
-@media(min-width:961px){.evento:has(.podio){grid-template-columns:470px minmax(0,1fr)}.podio{border-right:4px solid var(--tinta)}.evento .prensa{grid-column:1/-1}}
-@media(max-width:960px){.podio{min-height:356px;background-size:300px 524px,auto;border-bottom:4px solid var(--tinta)}}
-@media(max-width:760px){.evento-texto{padding:20px 18px 22px}.prensa{padding:18px 18px 22px}.evento-lugar{font-size:23px}.evento-texto>.recompensa{font-size:24px;padding:12px 14px 16px}.evento-datos div{grid-template-columns:1fr}}
+.enlaces{padding:20px 32px 28px;border-top:4px solid var(--tinta);background:var(--papel-2)}
+.enlaces h4{margin:0;font:400 30px/1 var(--titulo)}
+.enlaces ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 28px;margin-top:12px}
+.enlaces a{display:block;line-height:1.35;text-decoration-color:#9aa0c4;text-decoration-thickness:2px;text-underline-offset:3px}
+.enlaces a:hover{text-decoration-color:currentColor}
+.enlaces b{display:block;font:400 22px/1.15 var(--juego)}
+.evento-datos dd{grid-column:2}.evento-datos dd+dd{margin-top:4px}.evento-datos dt{grid-row:1/9}
+@media(min-width:961px){
+  .evento:has(.podio){grid-template-columns:470px minmax(0,1fr)}.podio{border-right:4px solid var(--tinta)}.evento .enlaces{grid-column:1/-1}
+  /* los eventos pares llevan la ilustración a la derecha */
+  .evento:nth-child(even):has(.podio){grid-template-columns:minmax(0,1fr) 470px}.evento:nth-child(even) .podio{order:1;border-right:0;border-left:4px solid var(--tinta)}.evento:nth-child(even) .enlaces{order:2}
+}
+@media(max-width:960px){.podio{min-height:356px;background-size:920px 524px,auto;border-bottom:4px solid var(--tinta)}}
+@media(max-width:760px){.evento-texto{padding:20px 18px 22px}.enlaces{padding:18px 18px 22px}.evento-lugar{font-size:23px}.evento-texto>.recompensa{font-size:24px;padding:12px 14px 16px}.evento-datos div{grid-template-columns:1fr}.evento-datos dd{grid-column:1}.evento-datos dt{grid-row:auto;margin-bottom:4px}}
 
 /* contacto */
 .contacto{position:relative;color:var(--tinta);min-height:max(860px,100svh);padding:clamp(110px,13vw,170px) var(--margen) 0;overflow:hidden;

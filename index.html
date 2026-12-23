@@ -48,6 +48,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   "jobTitle": "Ingeniero de software",
   "worksFor": { "@type": "Organization", "name": "El Puerto de Liverpool" },
   "award": "Segundo lugar en LiverHack 2026",
+  "memberOf": { "@type": "Organization", "name": "AWS Student Builder Group UAEMéx", "url": "https://www.instagram.com/aws.sbg.uaemex/" },
   "affiliation": { "@type": "CollegeOrUniversity", "name": "Universidad Autónoma del Estado de México" },
   "address": { "@type": "PostalAddress", "addressLocality": "Toluca", "addressCountry": "MX" },
   "knowsAbout": ["Java", "Spring", "MongoDB", "Python", "JavaScript", "React", "Node.js", "SQL", "AWS", "Linux", "Arquitectura de software", "Inteligencia Artificial"],
@@ -70,7 +71,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#habilidades">Habilidades</a>
     <a href="#proyectos">Proyectos</a>
-    <a href="#eventos">Eventos</a>
+    <a href="#huella-digital">Huella digital</a>
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
@@ -376,29 +377,29 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         <div class="ordenes">
           <button type="button" id="b-atacar" class="boton principal" title="Jugar el siguiente turno">Atacar</button>
           <button type="button" id="b-lista" class="boton" title="Ver todos los proyectos en una lista">Ver lista</button>
-          <button type="button" id="b-huir" class="boton" title="Saltar a Eventos" aria-label="Huir: saltar el combate e ir a eventos">Huir</button>
+          <button type="button" id="b-huir" class="boton" title="Saltar a Huella digital" aria-label="Huir: saltar el combate e ir a huella digital">Huir</button>
         </div>
       </div>
     </div>
   </section>
 </div>
 
-<!-- ==================== EVENTOS DE NOCHE Y CONTACTO AL AMANECER ==================== -->
+<!-- ==================== HUELLA DIGITAL DE NOCHE Y CONTACTO AL AMANECER ==================== -->
 <div class="cielo madrugada" id="madrugada">
 
-  <section class="banda eventos" id="eventos" aria-labelledby="titulo-eventos">
-    <h2 id="titulo-eventos">Eventos y concursos</h2>
-    <p class="bajada">Los torneos donde he puesto a prueba mis habilidades.</p>
+  <section class="banda huella" id="huella-digital" aria-labelledby="titulo-huella">
+    <h2 id="titulo-huella">Huella digital</h2>
+    <p class="bajada">Eventos, concursos y comunidades donde he dejado marca.</p>
 
     <!--
-      CADA EVENTO ES UN <li>, el más reciente primero. Para agregar uno, copia el <li> completo y cambia el contenido:
-        estado      «estado oro», «estado plata», «estado bronce» o «estado» para una participación
+      CADA EVENTO, CONCURSO O COMUNIDAD ES UN <li>. Para agregar uno, copia el <li> completo y cambia el contenido:
+        estado      «estado oro», «estado plata», «estado bronce», «estado vivo» si sigue activo o «estado» para una participación
         podio       la ilustración; para usar una foto, pon <img src="assets/img/eventos/tu-foto.jpg" alt="..."> dentro del <div class="podio">
-      Puedes borrar las partes que no apliquen (podio, recompensa o prensa) y el resto se acomoda solo.
+      Puedes borrar las partes que no apliquen (podio, recompensa o enlaces) y el resto se acomoda solo.
     -->
     <ol class="torneos">
       <li class="ventana evento" id="liverhack-2026">
-        <div class="podio" style="--arte:url(../img/eventos/liverhack-2026.png)" role="img" aria-label="Laineess y la mascota de Cuacows, mitad vaca y mitad pato, celebran con una copa de plata en el podio del segundo lugar"></div>
+        <div class="podio" style="--arte:url(../img/eventos/liverhack-2026.png)" role="img" aria-label="Laineess y la abeja del AWS Student Builder Group UAEMéx celebran con una copa de plata en el podio del segundo lugar"></div>
         <div class="evento-texto">
           <header>
             <p class="estado plata">Segundo lugar</p>
@@ -414,12 +415,37 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
             <div><dt>Equipo Cuacows</dt><dd>Carlos González Laines, Armando Balam Carranza Ortíz, Leonardo Ballesteros López y Jorge Darien Cabrera Bastidas</dd></div>
           </dl>
         </div>
-        <div class="prensa">
+        <div class="enlaces">
           <h4>En la prensa</h4>
           <ul>
             <li><a href="https://dgcsu.uaemex.mx/component/content/article/uaem%C3%A9x-hace-el-1-2-en-liverhack-2026.html?catid=39&amp;Itemid=101" target="_blank" rel="noopener"><b>UAEMéx</b> UAEMéx hace el 1-2 en LiverHack 2026</a></li>
             <li><a href="https://oem.com.mx/elsoldetoluca/local/estudiantes-de-la-uaemex-ganan-primero-y-segundo-lugar-en-liverhack-2026-33093533" target="_blank" rel="noopener"><b>El Sol de Toluca</b> Estudiantes de la UAEMéx ganan primero y segundo lugar en LiverHack 2026</a></li>
             <li><a href="https://lajornadaestadodemexico.com/estudiantes-de-la-uaemex-conquistan-reto-tecnologico-de-liverpool/" target="_blank" rel="noopener"><b>La Jornada Estado de México</b> Estudiantes de la UAEMéx conquistan reto tecnológico de Liverpool</a></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="ventana evento" id="aws-sbg-uaemex">
+        <div class="podio" style="--arte:url(../img/eventos/aws-sbg.png)" role="img" aria-label="Laineess y la abeja del grupo dan una plática sobre la nube frente a un auditorio"></div>
+        <div class="evento-texto">
+          <header>
+            <p class="estado vivo">Cloud lead</p>
+            <h3>AWS Student Builder Group UAEMéx</h3>
+            <p class="evento-lugar">Comunidad estudiantil de nube en el Centro Universitario UAEM Tianguistenco</p>
+          </header>
+          <p>Soy cloud lead del grupo. Damos pláticas y talleres sobre herramientas de AWS y cómputo en la nube en general, para que más estudiantes pasen de la teoría a construir en la nube.</p>
+          <ul class="etiquetas"><li>AWS</li><li>S3</li><li>EC2</li><li>Pláticas y talleres</li></ul>
+          <dl class="evento-datos">
+            <div><dt>El programa</dt><dd>Comunidades universitarias dirigidas por estudiantes con apoyo de AWS, con más de 1,000 grupos en el mundo. Antes se llamaban AWS Cloud Clubs</dd></div>
+            <div><dt>Lo que hicimos en 2026</dt><dd>Primer evento de AWS en la UAEMéx, 26 de agosto</dd><dd>Taller de S3: páginas estáticas, 17 de septiembre</dd><dd>Taller de EC2: servidores virtuales, 15 de octubre</dd></div>
+          </dl>
+        </div>
+        <div class="enlaces">
+          <h4>Conoce al grupo</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/aws.sbg.uaemex/" target="_blank" rel="noopener"><b>Instagram</b> @aws.sbg.uaemex</a></li>
+            <li><a href="https://www.meetup.com/es-es/aws-sbg-at-autonomous-univ-state-of-mexico-uap-tianguistenco/" target="_blank" rel="noopener"><b>Meetup</b> Eventos y registro</a></li>
+            <li><a href="https://builder.aws.com/community/student-builder-groups" target="_blank" rel="noopener"><b>AWS Builder Center</b> Qué son los Student Builder Groups</a></li>
           </ul>
         </div>
       </li>
@@ -431,10 +457,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <h2 id="titulo-contacto">¿Listo para colaborar?</h2>
       <p class="bajada">Elige a Carlos como tu desarrollador.</p>
       <ul class="ventana opciones">
-        <li><a href="mailto:carlosg93918@gmail.com">Escribir un correo<small>carlosg93918@gmail.com</small></a></li>
+        <li><a href="mailto:cgonzalezlaines@gmail.com">Escribir un correo<small>cgonzalezlaines@gmail.com</small></a></li>
         <li><a href="https://github.com/Laineess" target="_blank" rel="noopener">Ver mi GitHub<small>github.com/Laineess</small></a></li>
         <li><a href="https://www.linkedin.com/in/carlos-gonz%C3%A1lez-laines-09527a284/" target="_blank" rel="noopener">Conectar en LinkedIn<small>Carlos González Laines</small></a></li>
-        <li><button type="button" id="b-copiar" data-correo="carlosg93918@gmail.com"><span>Copiar mi correo</span><small>Para pegarlo donde quieras</small></button></li>
+        <li><button type="button" id="b-copiar" data-correo="cgonzalezlaines@gmail.com"><span>Copiar mi correo</span><small>Para pegarlo donde quieras</small></button></li>
       </ul>
     </div>
     <img class="saludo" src="assets/img/criaturas/lagarto-frente.png" alt="Laineess, un lagarto rapero con lentes oscuros, chaqueta negra y cadenas de oro, saluda con una seña" width="96" height="99">

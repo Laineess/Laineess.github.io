@@ -59,13 +59,13 @@ function tramado(colores, w, h, paradas) {
   g.putImageData(im, 0, 0); return c;
 }
 
-/* La mañana va detrás de Sobre mí y Habilidades; la noche, detrás de Eventos, y amanece en Contacto */
+/* La mañana va detrás de Sobre mí y Habilidades; la noche, detrás de Huella digital, y amanece en Contacto */
 const atlas = new Image();
 const FONDOS = [
   { el: $('#manana'), colores: ['#ffebbd', '#ffd2ab', '#f9b9c3', '#dcaede', '#b3b6ea', '#9cc9ef', '#aee0f3', '#d3f0f0'], paradas: [0, .05, .12, .21, .33, .5, .74, 1], nubes: true },
   { el: $('#madrugada'), colores: ['#0b1033', '#111842', '#1a2459', '#2b3a80', '#5a55ab', '#a59fe0', '#dcaede', '#f9b9c3', '#ffd2ab', '#ffebbd'], estrellas: .62,
-    // es de noche en Eventos y amanece justo antes del título de Contacto, haya los eventos que haya (r = dónde empieza Contacto)
-    paradas: r => [0, .3, .6, .8, .9, .985].map(x => x * r).concat([.3, .55, .78, 1].map(x => mezcla(r, .82, x))) }
+    // es de noche en Huella digital y amanece justo antes del título de Contacto, haya los eventos que haya (r = dónde empieza Contacto)
+    paradas: r => [0, .3, .6, .8, .9, .985].map(x => x * r).concat([.2, .37, .52, .67].map(x => mezcla(r, 1, x))) }
 ];
 function pintaCielo(d, forzar) {
   const e = innerWidth > 760 ? 4 : 3, alto = Math.ceil(d.el.offsetHeight / e), ancho = Math.ceil(d.el.clientWidth / e);
@@ -121,7 +121,7 @@ lista.addEventListener('click', e => { if (e.target === lista) lista.close(); })
 const enlaces = $$('.menu a');
 const marcaMenu = id => enlaces.forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
 const vistas = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) marcaMenu(e.target.id === 'mundo' ? 'proyectos' : e.target.id); }), { rootMargin: '-45% 0px -45% 0px' });
-$$('#inicio,#sobre-mi,#habilidades,#mundo,#eventos,#contacto').forEach(s => vistas.observe(s));
+$$('#inicio,#sobre-mi,#habilidades,#mundo,#huella-digital,#contacto').forEach(s => vistas.observe(s));
 
 if (!raiz.classList.contains('juego')) return;       // versión sin movimiento: aquí termina
 
@@ -507,9 +507,9 @@ const yDe = id => () => { if (id === 'inicio') return 0; if (id === 'proyectos')
 ui.atacar.addEventListener('click', () => {
   if (jugada) { jugada.vel = 3.5; return; }
   const p = enPantallas(), s = paradas.find(x => x > p + .03);
-  if (s) juega(p, s); else saltaA(yDe('eventos'), $('#titulo-eventos'));
+  if (s) juega(p, s); else saltaA(yDe('huella-digital'), $('#titulo-huella'));
 });
-$('#b-huir').addEventListener('click', () => saltaA(yDe('eventos'), $('#titulo-eventos')));
+$('#b-huir').addEventListener('click', () => saltaA(yDe('huella-digital'), $('#titulo-huella')));
 $('#b-lista').addEventListener('click', () => lista.showModal());
 
 document.addEventListener('click', e => {
