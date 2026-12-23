@@ -1,8 +1,8 @@
 /* =====================================================================
    Portafolio de Carlos González Laines
    Un día en el valle de Toluca: amanece en el inicio, es de mañana en
-   sobre mí y habilidades, el combate va del mediodía a la noche y
-   vuelve a amanecer en contacto.
+   sobre mí y habilidades, el combate va del mediodía a la noche,
+   los eventos son nocturnos y vuelve a amanecer en contacto.
    ===================================================================== */
 
 @font-face{font-family:'Jersey 10';src:url(../fonts/jersey-10.woff2) format('woff2');font-display:swap}
@@ -125,6 +125,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .placa img,.placa svg{width:100%;height:100%;object-fit:contain}
 .ficha h3{font-size:clamp(32px,2.8vw,40px);align-self:end}
 .estado{justify-self:start;align-self:start;margin-top:6px;font:400 20px/1 var(--juego);padding:3px 9px 5px;background:#cdeedb;color:#0e5a30}
+.estado.oro{background:var(--maiz);color:#5c3d00}.estado.plata{background:#d5daec;color:#2c3157}.estado.bronce{background:#f3c9a5;color:#6b3208}
 .estado.prueba{background:#ffe9a8;color:#694700}.estado.codigo{background:#d6e3ff;color:#1f3f8f}
 .texto{margin-top:16px}
 .etiquetas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -138,7 +139,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* =====================================================================
    PROYECTOS, versión combate
    ===================================================================== */
-.juego .mundo{position:relative;z-index:1;height:calc(100svh*13.8)}
+.juego .mundo{position:relative;z-index:1;height:calc(100svh*12.1)}
 .juego .escena{position:sticky;top:0;height:100vh;height:100lvh;padding:0;overflow:hidden;overflow:clip;background:none}
 .juego #lienzo{display:block;position:fixed;inset:0 0 auto;z-index:0;width:100%;height:100vh;height:100lvh;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
 .ancla{position:absolute;left:0;top:0;scroll-margin-top:-88px}
@@ -158,7 +159,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .vida{height:14px;margin-top:8px;background:#4b4672;box-shadow:0 0 0 3px var(--tinta)}
 .vida i{display:block;height:100%;transform-origin:0 50%;background:var(--vida);box-shadow:inset 0 4px 0 rgba(255,255,255,.38)}
 .vida i.media{background:#f0a81e}.vida i.critica{background:var(--rojo)}
-.avance{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:9px}
+.avance{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin-top:9px}
 .avance i{height:8px;background:var(--sombra)}.avance i.listo{background:#3f7fe0}
 .marcador .cuenta{justify-content:flex-start;gap:.3em;margin-top:6px;font-size:20px;color:var(--tinta-2)}
 .rival{left:var(--margen);top:88px;transform:translateX(-24px)}
@@ -230,11 +231,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 
 /* =====================================================================
-   LA MAÑANA (sobre mí y habilidades) Y LA MADRUGADA (contacto)
+   LA MAÑANA (sobre mí y habilidades) Y LA NOCHE (eventos y contacto)
    ===================================================================== */
 .cielo{position:relative;z-index:2;box-shadow:0 -4px 0 var(--tinta),0 4px 0 var(--tinta);image-rendering:pixelated}
 .manana{padding-bottom:clamp(96px,12vw,150px);background:#d3f0f0 linear-gradient(#ffebbd,#ffd2ab 5%,#f9b9c3 12%,#dcaede 21%,#b3b6ea 33%,#9cc9ef 50%,#aee0f3 74%,#d3f0f0)}
-.madrugada{padding-top:44vh;padding-top:44svh;background:#ffebbd linear-gradient(#0b1033,#1a2459 15vh,#2b3a80 22vh,#5a55ab 31vh,#a59fe0 41vh,#dcaede 48%,#f9b9c3 60%,#ffd2ab 71%,#ffebbd 82%)}
+.madrugada{background:#ffebbd linear-gradient(#0b1033,#1a2459 34%,#2b3a80 45%,#5a55ab 51%,#a59fe0 56%,#dcaede 67%,#f9b9c3 76%,#ffd2ab 84%,#ffebbd 91%)}
 .banda{padding:clamp(88px,11vw,136px) var(--margen) 0}
 .banda,.contacto{scroll-margin-top:-88px}
 .cielo h2{font-size:clamp(56px,8vw,112px)}
@@ -290,6 +291,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 .formacion dd{line-height:1.4}.formacion dd+dd{margin-top:6px}
 .uni{--c:#4b4672}.mongo{--c:#1f7f49}.cursos{--c:#2f66c4}
 @media(max-width:760px){.formacion{padding:18px 18px 8px}.formacion>h3{font-size:44px}.formacion .fila ul,.formacion .fila dl{padding-top:2px}.formacion .fila dl{grid-template-columns:1fr}}
+
+/* eventos y concursos */
+.eventos{color:#fff;padding-bottom:32vh;padding-bottom:32svh}
+.torneos{display:grid;gap:36px;margin:36px 4px 0}
+.evento{color:var(--tinta);display:grid;grid-template-columns:minmax(0,1fr)}
+.evento-texto{padding:28px 32px 26px}
+.evento .estado{display:inline-block;margin:0 0 12px;font-size:24px;padding:5px 12px 8px}
+.evento h3{font-size:clamp(48px,5vw,72px);line-height:.8}
+.evento-lugar{margin-top:14px;font:400 25px/1.1 var(--juego);color:var(--tinta-2);text-wrap:pretty}
+.evento-texto>p{margin-top:18px;max-width:66ch}
+.evento-texto>.recompensa{margin:26px 4px 0;padding:14px 18px 18px;max-width:none;background:var(--maiz);font:400 26px/1.12 var(--juego);text-wrap:pretty;
+  box-shadow:0 calc(var(--px)*-1) 0 var(--tinta),0 var(--px) 0 var(--tinta),calc(var(--px)*-1) 0 0 var(--tinta),var(--px) 0 0 var(--tinta),inset 0 calc(var(--px)*-1) 0 #dba520}
+.recompensa b{display:block;font-weight:400;font-size:20px;color:#5c3d00;margin-bottom:3px}
+.evento-datos{margin-top:24px}
+.evento-datos div{display:grid;grid-template-columns:150px 1fr;gap:4px 18px;padding:10px 0 11px;border-top:4px dotted var(--sombra);line-height:1.4}
+.evento-datos dt{font:400 22px/1.1 var(--juego)}
+.podio{position:relative;min-height:492px;overflow:hidden;background:var(--arte,none) 50% 100%/450px 786px no-repeat,linear-gradient(#1a2459,#2b3a80 60%,#3b4da0);image-rendering:pixelated}
+.podio img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:auto}
+.prensa{padding:20px 32px 28px;border-top:4px solid var(--tinta);background:var(--papel-2)}
+.prensa h4{margin:0;font:400 30px/1 var(--titulo)}
+.prensa ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 28px;margin-top:12px}
+.prensa a{display:block;line-height:1.35;text-decoration-color:#9aa0c4;text-decoration-thickness:2px;text-underline-offset:3px}
+.prensa a:hover{text-decoration-color:currentColor}
+.prensa b{display:block;font:400 22px/1.15 var(--juego)}
+@media(min-width:961px){.evento:has(.podio){grid-template-columns:470px minmax(0,1fr)}.podio{border-right:4px solid var(--tinta)}.evento .prensa{grid-column:1/-1}}
+@media(max-width:960px){.podio{min-height:356px;background-size:300px 524px,auto;border-bottom:4px solid var(--tinta)}}
+@media(max-width:760px){.evento-texto{padding:20px 18px 22px}.prensa{padding:18px 18px 22px}.evento-lugar{font-size:23px}.evento-texto>.recompensa{font-size:24px;padding:12px 14px 16px}.evento-datos div{grid-template-columns:1fr}}
 
 /* contacto */
 .contacto{position:relative;color:var(--tinta);min-height:max(860px,100svh);padding:clamp(110px,13vw,170px) var(--margen) 0;overflow:hidden;

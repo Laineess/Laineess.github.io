@@ -13,7 +13,7 @@
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://laineess.github.io/">
 <meta property="og:title" content="Carlos González Laines, ingeniero de software">
-<meta property="og:description" content="Backend, web, cloud e IA. Ocho proyectos contados como un combate por turnos frente al Nevado de Toluca.">
+<meta property="og:description" content="Backend, web, cloud e IA. Siete proyectos contados como un combate por turnos frente al Nevado de Toluca.">
 <meta property="og:image" content="https://laineess.github.io/assets/img/portada.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -46,6 +46,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   "url": "https://laineess.github.io/",
   "image": "https://laineess.github.io/assets/img/yo-480.jpg",
   "jobTitle": "Ingeniero de software",
+  "worksFor": { "@type": "Organization", "name": "El Puerto de Liverpool" },
+  "award": "Segundo lugar en LiverHack 2026",
   "affiliation": { "@type": "CollegeOrUniversity", "name": "Universidad Autónoma del Estado de México" },
   "address": { "@type": "PostalAddress", "addressLocality": "Toluca", "addressCountry": "MX" },
   "knowsAbout": ["Java", "Spring", "MongoDB", "Python", "JavaScript", "React", "Node.js", "SQL", "AWS", "Linux", "Arquitectura de software", "Inteligencia Artificial"],
@@ -68,6 +70,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#habilidades">Habilidades</a>
     <a href="#proyectos">Proyectos</a>
+    <a href="#eventos">Eventos</a>
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
@@ -111,6 +114,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         <p class="alias">Laineess</p>
         <dl>
           <div><dt>Ubicación</dt><dd>Toluca, México</dd></div>
+          <div><dt>Trabajo</dt><dd>Desarrollador backend en Liverpool</dd></div>
           <div><dt>Especialidad</dt><dd>Backend, web, cloud e IA</dd></div>
           <div><dt>Nivel</dt><dd>Avanzado</dd></div>
           <div><dt>Entrenador</dt><dd>Nv. 150, ID CGL-001</dd></div>
@@ -312,25 +316,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         </article>
       </li>
 
-      <li class="ficha" id="trackpool"
-          data-sprite="pulpostula" data-enemigo="Pulpostula" data-tipo="Talento" data-nivel="30"
-          data-intro="¡Pulpostula salvaje! Un currículum en cada brazo."
-          data-ataque1="React|orbita|¡Se volvió a renderizar!"
-          data-contra="Ocho entrevistas|Laineess perdió el ritmo."
-          data-ataque2="FastAPI|rayo|¡Respuesta 200!"
-          data-fin="¡Pulpostula cayó! Trackpool quedó como prueba de concepto.">
-        <article>
-          <header>
-            <span class="placa"><img src="assets/img/logos/trackpool.png" alt="" loading="lazy"></span>
-            <h3>Trackpool, atracción de talento</h3>
-            <p class="estado prueba">Prueba de concepto</p>
-          </header>
-          <p class="texto">PoC del proceso de Atracción de Talento de El Puerto de Liverpool: de la requisición de una vacante hasta la carta de oferta, con semáforo de evaluación, entrevistas por checklist, historial auditable y notificaciones en cada etapa. SPA en React con API REST en FastAPI.</p>
-          <ul class="etiquetas"><li>React</li><li>FastAPI</li><li>API REST</li></ul>
-          <a class="boton principal" href="http://18.116.27.200/login" target="_blank" rel="noopener">Abrir la demo</a>
-        </article>
-      </li>
-
       <li class="ficha" id="constancias"
           data-sprite="sellosaurio" data-enemigo="Sellosaurio" data-tipo="Trámite" data-nivel="35"
           data-intro="¡Sellosaurio salvaje! Pide las constancias una por una."
@@ -384,22 +369,62 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         <p><b id="a-nombre">Laineess</b><span>Nv. 26</span></p>
         <div class="vida"><i id="a-vida"></i></div>
         <div class="avance" id="avance"></div>
-        <p class="cuenta"><span id="cuenta">0</span> de 8 proyectos</p>
+        <p class="cuenta"><span id="cuenta">0</span> de <span id="de-cuantos">7</span> proyectos</p>
       </div>
       <div class="consola" id="consola">
         <p class="dialogo" id="dialogo" aria-hidden="true"></p>
         <div class="ordenes">
           <button type="button" id="b-atacar" class="boton principal" title="Jugar el siguiente turno">Atacar</button>
-          <button type="button" id="b-lista" class="boton" title="Ver los 8 proyectos en una lista">Ver lista</button>
-          <button type="button" id="b-huir" class="boton" title="Saltar a Contacto" aria-label="Huir: saltar el combate e ir a contacto">Huir</button>
+          <button type="button" id="b-lista" class="boton" title="Ver todos los proyectos en una lista">Ver lista</button>
+          <button type="button" id="b-huir" class="boton" title="Saltar a Eventos" aria-label="Huir: saltar el combate e ir a eventos">Huir</button>
         </div>
       </div>
     </div>
   </section>
 </div>
 
-<!-- ==================== CONTACTO: VUELVE A AMANECER ==================== -->
+<!-- ==================== EVENTOS DE NOCHE Y CONTACTO AL AMANECER ==================== -->
 <div class="cielo madrugada" id="madrugada">
+
+  <section class="banda eventos" id="eventos" aria-labelledby="titulo-eventos">
+    <h2 id="titulo-eventos">Eventos y concursos</h2>
+    <p class="bajada">Los torneos donde he puesto a prueba mis habilidades.</p>
+
+    <!--
+      CADA EVENTO ES UN <li>, el más reciente primero. Para agregar uno, copia el <li> completo y cambia el contenido:
+        estado      «estado oro», «estado plata», «estado bronce» o «estado» para una participación
+        podio       la ilustración; para usar una foto, pon <img src="assets/img/eventos/tu-foto.jpg" alt="..."> dentro del <div class="podio">
+      Puedes borrar las partes que no apliquen (podio, recompensa o prensa) y el resto se acomoda solo.
+    -->
+    <ol class="torneos">
+      <li class="ventana evento" id="liverhack-2026">
+        <div class="podio" style="--arte:url(../img/eventos/liverhack-2026.png)" role="img" aria-label="Laineess y la mascota de Cuacows, mitad vaca y mitad pato, celebran con una copa de plata en el podio del segundo lugar"></div>
+        <div class="evento-texto">
+          <header>
+            <p class="estado plata">Segundo lugar</p>
+            <h3>LiverHack 2026</h3>
+            <p class="evento-lugar">Hackatón de El Puerto de Liverpool, en su corporativo de Santa Fe, Ciudad de México</p>
+          </header>
+          <p>El reto era mejorar la atracción de talento de la empresa. Con mi equipo, Cuacows, presentamos TrackPool: un banco de talentos que acompaña a cada persona candidata y la mantiene informada desde que se postula hasta la carta de oferta.</p>
+          <ul class="etiquetas"><li>React</li><li>FastAPI</li><li>API REST</li></ul>
+          <p class="recompensa"><b>Recompensa</b> Gracias a este resultado, hoy trabajo en Liverpool como desarrollador backend.</p>
+          <dl class="evento-datos">
+            <div><dt>Duración</dt><dd>24 horas</dd></div>
+            <div><dt>Participantes</dt><dd>12 equipos de cuatro personas, de la UAEMéx, la UNAM, el IPN, el Tec de Monterrey, Generation México y TripleTen</dd></div>
+            <div><dt>Equipo Cuacows</dt><dd>Carlos González Laines, Armando Balam Carranza Ortíz, Leonardo Ballesteros López y Jorge Darien Cabrera Bastidas</dd></div>
+          </dl>
+        </div>
+        <div class="prensa">
+          <h4>En la prensa</h4>
+          <ul>
+            <li><a href="https://dgcsu.uaemex.mx/component/content/article/uaem%C3%A9x-hace-el-1-2-en-liverhack-2026.html?catid=39&amp;Itemid=101" target="_blank" rel="noopener"><b>UAEMéx</b> UAEMéx hace el 1-2 en LiverHack 2026</a></li>
+            <li><a href="https://oem.com.mx/elsoldetoluca/local/estudiantes-de-la-uaemex-ganan-primero-y-segundo-lugar-en-liverhack-2026-33093533" target="_blank" rel="noopener"><b>El Sol de Toluca</b> Estudiantes de la UAEMéx ganan primero y segundo lugar en LiverHack 2026</a></li>
+            <li><a href="https://lajornadaestadodemexico.com/estudiantes-de-la-uaemex-conquistan-reto-tecnologico-de-liverpool/" target="_blank" rel="noopener"><b>La Jornada Estado de México</b> Estudiantes de la UAEMéx conquistan reto tecnológico de Liverpool</a></li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </section>
 
   <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
     <div class="contacto-texto">

@@ -59,20 +59,22 @@ function tramado(colores, w, h, paradas) {
   g.putImageData(im, 0, 0); return c;
 }
 
-/* La mañana va detrás de Sobre mí y Habilidades; la madrugada, detrás de Contacto */
+/* La mañana va detrás de Sobre mí y Habilidades; la noche, detrás de Eventos, y amanece en Contacto */
 const atlas = new Image();
 const FONDOS = [
   { el: $('#manana'), colores: ['#ffebbd', '#ffd2ab', '#f9b9c3', '#dcaede', '#b3b6ea', '#9cc9ef', '#aee0f3', '#d3f0f0'], paradas: [0, .05, .12, .21, .33, .5, .74, 1], nubes: true },
-  { el: $('#madrugada'), colores: ['#0b1033', '#111842', '#1a2459', '#2b3a80', '#5a55ab', '#a59fe0', '#dcaede', '#f9b9c3', '#ffd2ab', '#ffebbd'], estrellas: .3,
-    // la noche termina justo antes del título, mida lo que mida la pantalla
-    paradas: r => [0, .16, .34, .5, .7, .94].map(x => x * r).concat([.3, .55, .78, 1].map(x => mezcla(r, .82, x))) }
+  { el: $('#madrugada'), colores: ['#0b1033', '#111842', '#1a2459', '#2b3a80', '#5a55ab', '#a59fe0', '#dcaede', '#f9b9c3', '#ffd2ab', '#ffebbd'], estrellas: .62,
+    // es de noche en Eventos y amanece justo antes del título de Contacto, haya los eventos que haya (r = dónde empieza Contacto)
+    paradas: r => [0, .3, .6, .8, .9, .985].map(x => x * r).concat([.3, .55, .78, 1].map(x => mezcla(r, .82, x))) }
 ];
 function pintaCielo(d, forzar) {
-  const e = innerWidth > 760 ? 4 : 3, alto = Math.ceil(d.el.offsetHeight / e), ancho = d.nubes ? Math.ceil(innerWidth / e) : 240;
+  const e = innerWidth > 760 ? 4 : 3, alto = Math.ceil(d.el.offsetHeight / e), ancho = Math.ceil(d.el.clientWidth / e);
   if (!alto || !forzar && Math.abs(alto - (d.alto || 0)) < 2 && ancho === d.ancho) return; d.alto = alto; d.ancho = ancho;
-  const c = tramado(d.colores, ancho, alto, Array.isArray(d.paradas) ? d.paradas : d.paradas(parseFloat(getComputedStyle(d.el).paddingTop) / d.el.offsetHeight)), g = c.getContext('2d');
-  if (d.estrellas) for (let i = 0; i < alto * .3; i++) {
+  const c = tramado(d.colores, ancho, alto, Array.isArray(d.paradas) ? d.paradas : d.paradas($('#contacto').offsetTop / d.el.offsetHeight)), g = c.getContext('2d');
+  const cima = d.el.getBoundingClientRect(), t = d.estrellas && $('h2', d.el).getBoundingClientRect(), b0 = d.estrellas && $('.bajada', d.el).getBoundingClientRect();
+  if (d.estrellas) for (let i = 0; i < alto * ancho * .00125; i++) {
     const y = Math.floor(azar(i + .3) ** 1.7 * alto * d.estrellas), x = Math.floor(azar(i + 9) * ancho), b = azar(i + 5);
+    if (y * e > t.top - cima.top - 12 && y * e < b0.bottom - cima.top + 12 && x * e < Math.min(ancho * e, t.left + 760)) continue; // sin estrellas detrás del título
     g.fillStyle = b > .8 ? '#ffffff' : b > .4 ? '#8ea3dc' : '#4d60aa'; g.fillRect(x, y, 1, 1);
     if (b > .93) { g.fillStyle = '#8ea3dc'; g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y - 1, 1, 3); g.fillStyle = '#fff'; g.fillRect(x, y, 1, 1); }
   }
@@ -119,7 +121,7 @@ lista.addEventListener('click', e => { if (e.target === lista) lista.close(); })
 const enlaces = $$('.menu a');
 const marcaMenu = id => enlaces.forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
 const vistas = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) marcaMenu(e.target.id === 'mundo' ? 'proyectos' : e.target.id); }), { rootMargin: '-45% 0px -45% 0px' });
-$$('#inicio,#sobre-mi,#habilidades,#mundo,#contacto').forEach(s => vistas.observe(s));
+$$('#inicio,#sobre-mi,#habilidades,#mundo,#eventos,#contacto').forEach(s => vistas.observe(s));
 
 if (!raiz.classList.contains('juego')) return;       // versión sin movimiento: aquí termina
 
@@ -149,7 +151,7 @@ const tramos = [{ a: 0, b: INICIO, ms: RITMO.llegada }, ...combates.flatMap(c =>
 // cámara, en anchos de pantalla: distancia entre rivales, deriva durante el combate y paseo de la llegada
 const PASO = 1.28, DERIVA = .05, PASEO = .22;
 // hora del día por combate: 0 amanecer, 1 día, 2 tarde, 3 ocaso, 4 noche
-const HORAS = [1, 1.15, 1.5, 1.95, 2.4, 3, 3.45, 4], HORA_LLEGADA = .75;
+const HORAS = [1, 1.2, 1.6, 2.05, 2.6, 3.3, 4], HORA_LLEGADA = .75;
 
 function estado(p) {
   const e = { p, c: null, fase: 'llegada', f: 0, turno: null, j: 0 };
@@ -168,7 +170,7 @@ function estado(p) {
   e.cam += PASEO * topar(p / INICIO);
   // hora del día
   const x = c ? c.i + topar((p - c.t0) / (c.t1 - c.t0)) : p / INICIO - 1;
-  const h = i => i < 0 ? HORA_LLEGADA : HORAS[Math.min(7, i)];
+  const h = i => i < 0 ? HORA_LLEGADA : HORAS[Math.min(HORAS.length - 1, i)];
   e.hora = mezcla(h(Math.floor(x - .5)), h(Math.floor(x - .5) + 1), topar(mod(x - .5, 1)));
   // vidas
   e.vidaR = 1; e.vidaA = 1;
@@ -440,7 +442,7 @@ function dibuja(e, ms) {
 
 /* ---------- 7. Marcadores y diálogo ---------- */
 const ui = { rival: $('#m-rival'), propio: $('#m-propio'), consola: $('#consola'), hud: $('#hud'), nombre: $('#r-nombre'), nivel: $('#r-nivel'), tipo: $('#r-tipo'), vr: $('#r-vida'), va: $('#a-vida'), cuenta: $('#cuenta'), avance: $('#avance'), dialogo: $('#dialogo'), atacar: $('#b-atacar'), letrero: $('.letrero') };
-ui.avance.append(...combates.map(() => document.createElement('i')));
+ui.avance.append(...combates.map(() => document.createElement('i'))); $('#de-cuantos').textContent = combates.length;
 const ultimo = {}; const cambia = (id, v, fn) => { if (ultimo[id] !== v) { ultimo[id] = v; fn(v); } };
 const pasos = v => Math.ceil(v * 48) / 48;
 const barra = (el, v) => { el.style.transform = `scaleX(${v})`; el.className = v > .5 ? '' : v > .2 ? 'media' : 'critica'; };
@@ -465,7 +467,7 @@ function marcadores(e) {
   if (!c || (c.i === 0 && e.fase === 'entra' && e.f <= .3)) return dice(`${NOMBRE} entra al valle. Algo se mueve entre los magueyes…`);
   if (e.fase === 'entra') { if (e.f > .3) dice(c.intro); }
   else if (e.fase === 'turno') { const q = e.turno.quien === 'propio' ? NOMBRE : c.enemigo; dice(`${q} usó ${e.turno.nombre}.` + (e.f > .55 ? ` ${e.turno.remate}` : '')); }
-  else dice(e.fase === 'fin' ? 'Valle despejado: 8 de 8 proyectos.' : c.fin);
+  else dice(e.fase === 'fin' ? `Valle despejado: ${combates.length} de ${combates.length} proyectos.` : c.fin);
 }
 
 /* ---------- 8. Órdenes y desplazamiento ---------- */
@@ -505,9 +507,9 @@ const yDe = id => () => { if (id === 'inicio') return 0; if (id === 'proyectos')
 ui.atacar.addEventListener('click', () => {
   if (jugada) { jugada.vel = 3.5; return; }
   const p = enPantallas(), s = paradas.find(x => x > p + .03);
-  if (s) juega(p, s); else saltaA(yDe('contacto'), $('#titulo-contacto'));
+  if (s) juega(p, s); else saltaA(yDe('eventos'), $('#titulo-eventos'));
 });
-$('#b-huir').addEventListener('click', () => saltaA(yDe('contacto'), $('#titulo-contacto')));
+$('#b-huir').addEventListener('click', () => saltaA(yDe('eventos'), $('#titulo-eventos')));
 $('#b-lista').addEventListener('click', () => lista.showModal());
 
 document.addEventListener('click', e => {
