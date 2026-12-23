@@ -3,7 +3,7 @@
    1. Utilidades          5. Efectos de ataque
    2. Menú y cielos       6. Dibujo del escenario
    3. Lectura de fichas   7. Marcadores y diálogo
-   4. Guion por scroll    8. Órdenes: atacar, ver lista, huir
+   4. Guion del combate   8. Scroll, órdenes y botones
    Los proyectos NO viven aquí: se leen de los <li class="ficha"> del HTML.
    ===================================================================== */
 (() => {
@@ -125,12 +125,15 @@ $$('#inicio,#sobre-mi,#habilidades,#mundo,#huella-digital,#contacto').forEach(s 
 
 if (!raiz.classList.contains('juego')) return;       // versión sin movimiento: aquí termina
 
-/* ---------- 4. Guion: todo el combate es función del scroll ---------- */
+/* ---------- 4. Guion ----------
+   El scroll elige el proyecto (un gesto por proyecto) y la pelea se juega sola al llegar.
+   El guion se mide en p; cada valor de p es un instante del combate. */
 const mundo = $('#mundo'), escena = $('#escena'), lienzo = $('#lienzo'), g = lienzo.getContext('2d', { alpha: false });
-// duración de cada momento, en pantallas de scroll
+// largo de cada momento dentro del guion
 const T = { entra: .24, turno: .27, cae: .12, ficha: .5, sale: .1 };
 const INICIO = .74;                               // antes del primer rival, la mascota llega y da media vuelta
 const LLEGADA = .54;                              // parte de esa llegada que ocurre mientras el valle se va descubriendo
+const GESTO = { escritorio: .6, movil: .8 };      // pantallas de scroll que ocupa cada proyecto: menos es más corto
 let S = 1, total = 1;                             // alto de pantalla y largo del recorrido
 let cursor = INICIO;
 for (const c of combates) {
@@ -140,20 +143,21 @@ for (const c of combates) {
 total = cursor + .28;
 // paradas del botón, como en un juego de turnos: aparece el rival, termina la ronda (tu ataque y su respuesta) y la ficha
 const paradas = combates.flatMap(c => [c.tTurnos - .008, ...c.turnos.map((_, j) => j).filter(j => j < c.turnos.length - 1 && c.turnos[j + 1].quien === 'propio').map(j => c.tTurnos + (j + .98) * T.turno), c.tFicha + T.ficha * .42]);
-// ritmo del botón: cuánto dura cada momento, en milisegundos. Para un combate más lento o más rápido, cambia estos números
+// cuánto dura cada momento, en milisegundos: RITMO al jugar con el botón, RAPIDO cuando la pelea se juega sola con el scroll
 const RITMO = { llegada: 3200, entra: 2300, turno: 2700, respiro: 450, cae: 1100, ficha: 700, seVa: 600 };
-const tramos = [{ a: 0, b: INICIO, ms: RITMO.llegada }, ...combates.flatMap(c => [
-  { a: c.t0, b: c.tTurnos, ms: RITMO.entra },
-  ...c.turnos.map((_, j) => ({ a: c.tTurnos + j * T.turno, b: c.tTurnos + (j + 1) * T.turno, ms: RITMO.turno, pausa: RITMO.respiro })),
-  { a: c.tCae, b: c.tFicha, ms: RITMO.cae, pausa: RITMO.respiro },
-  { a: c.tFicha, b: c.tFicha + T.ficha * .42, ms: RITMO.ficha }, { a: c.tFicha + T.ficha * .42, b: c.t1, ms: RITMO.seVa }
+const RAPIDO = { llegada: 1600, entra: 1200, turno: 1900, respiro: 0, cae: 650, ficha: 450, seVa: 350 };
+const tramos = [{ a: LLEGADA - 1, b: INICIO, tipo: 'llegada' }, ...combates.flatMap(c => [
+  { a: c.t0, b: c.tTurnos, tipo: 'entra' },
+  ...c.turnos.map((_, j) => ({ a: c.tTurnos + j * T.turno, b: c.tTurnos + (j + 1) * T.turno, tipo: 'turno', pausa: true, previo: j < c.turnos.length - 1 && c })),
+  { a: c.tCae, b: c.tFicha, tipo: 'cae', pausa: true },
+  { a: c.tFicha, b: c.tFicha + T.ficha * .42, tipo: 'ficha' }, { a: c.tFicha + T.ficha * .42, b: c.t1, tipo: 'seVa' }
 ])];
 // cámara, en anchos de pantalla: distancia entre rivales, deriva durante el combate y paseo de la llegada
 const PASO = 1.28, DERIVA = .05, PASEO = .22;
 // hora del día por combate: 0 amanecer, 1 día, 2 tarde, 3 ocaso, 4 noche
 const HORAS = [1, 1.2, 1.6, 2.05, 2.6, 3.3, 4], HORA_LLEGADA = .75;
 
-function estado(p) {
+function estado(p, resumido = false) {            // resumido: la pelea automática solo muestra el ataque final
   const e = { p, c: null, fase: 'llegada', f: 0, turno: null, j: 0 };
   let c = null; for (const x of combates) if (p >= x.t0) c = x;
   if (c) {
@@ -166,7 +170,7 @@ function estado(p) {
   }
   // cámara: camina entre combates y casi se detiene durante cada uno
   e.cam = 0;
-  if (c) e.cam = (c.i + suave(topar((p - c.t0) / T.entra))) * PASO + DERIVA * (c.i + topar((p - c.tTurnos) / (c.t1 - c.tTurnos)));
+  if (c) e.cam = (c.i + suave(topar((p - c.t0) / T.entra))) * PASO + DERIVA * (c.i + topar((p - c.tCae) / (c.t1 - c.tCae)));
   e.cam += PASEO * topar(p / INICIO);
   // hora del día
   const x = c ? c.i + topar((p - c.t0) / (c.t1 - c.t0)) : p / INICIO - 1;
@@ -183,6 +187,7 @@ function estado(p) {
     });
     e.vidaR = Math.max(0, e.vidaR); if (e.fase === 'ficha') e.vidaA = mezcla(e.vidaA, 1, tramo(e.f, .1, .4)); if (e.fase === 'fin') e.vidaA = 1;
   }
+  if (resumido && e.fase === 'turno') { e.vidaR = 1 - tramo(e.f, .56, .84); e.vidaA = 1; }
   e.vencidos = c ? c.i + (p >= c.tFicha ? 1 : 0) : 0;
   return e;
 }
@@ -331,7 +336,8 @@ function mideMarcadores() {                       // se repite cuando el navegad
 }
 function mide() {
   const w = escena.clientWidth, h = escena.clientHeight; S = h; movil = w <= 760;
-  mundo.style.height = Math.round((total - LLEGADA) * S + S) + 'px';
+  gesto = movil ? GESTO.movil : GESTO.escritorio;
+  mundo.style.height = Math.round((uFin() + .28 - LLEGADA + 1) * S) + 'px';
   k = Math.max(2, Math.min(Math.round(h / 215), Math.floor(w / 185))); if (movil && h < 480) k = 2;
   W = w / k; H = h / k; lienzo.width = w; lienzo.height = h; g.imageSmoothingEnabled = false;
   horA = Math.round(H * (movil ? .72 : .7)); horB = Math.round(H * (movil ? .4 : .51));
@@ -345,7 +351,7 @@ function mide() {
   cielos = cielos.map(c => { const o = document.createElement('canvas'); o.width = Math.ceil(W); o.height = c.height; const q = o.getContext('2d'); q.fillStyle = q.createPattern(c, 'repeat-x'); q.fillRect(0, 0, o.width, o.height); return o; });
   suelos = suelos.map(c => { const o = document.createElement('canvas'); o.width = Math.ceil(W); o.height = c.height; const q = o.getContext('2d'); q.fillStyle = q.createPattern(c, 'repeat-x'); q.fillRect(0, 0, o.width, o.height); return o; });
   estrellas = Array.from({ length: Math.round(W * horB / 520) }, (_, i) => [Math.floor(azar(i + .5) * W), Math.floor(azar(i + 40) ** 1.4 * horB * .8), azar(i + 80)]);
-  $('#proyectos').style.top = Math.round((combates[0].tTurnos - LLEGADA) * S) + 'px';
+  $('#proyectos').style.top = Math.round(yZona(0) - mundo.offsetTop) + 'px';
   mundo.append($('#proyectos')); // el ancla vive en el recorrido, no en la escena fija
 }
 
@@ -371,7 +377,7 @@ function dibujaInicio(q, ms) {                    // portada: el valle al amanec
   const e = { inicio: true, p: 0, q, c: null, fase: 'inicio', turno: null, vencidos: 0, hora: q * .3, cam: q * PASEO }; dibuja(e, ms);
 }
 function dibuja(e, ms) {
-  const s = ms / 1000, hora = e.hora, baja = e.inicio ? e.q * .3 : mezcla(.5, 1, suave(tramo(e.p, LLEGADA - 1, INICIO))), hor = mezcla(horA, horB, baja), cam = e.cam * W, dh = hor - horB;
+  const s = ms / 1000, hora = e.hora, baja = e.inicio ? e.q * .3 : mezcla(.5, 1, suave(tramo(e.p, LLEGADA - 1, INICIO))), hor = mezcla(horA, horB, baja), cam = e.cam * W, dh = hor - horB, lejos = cam + (e.u || 0) * .22 * W; // el paisaje también responde al scroll
   // cielo
   porHora(hora, q => g.drawImage(cielos[q], 0, 0, cielos[q].width, horA, 0, Math.round((hor - horA) * k), cielos[q].width * k, horA * k));
   const noche = tramo(hora, 2.9, 3.8);
@@ -381,15 +387,15 @@ function dibuja(e, ms) {
   if (hora < 3.8) g.drawImage(so, Math.round((sx - so.width / 2) * k), Math.round((sy - so.height / 2) * k), so.width * k, so.height * k);
   if (hora > 3.2) { const u = suave(tramo(hora, 3.2, 4)); g.drawImage(LUNA, Math.round((W * (movil ? .3 : .42) - LUNA.width / 2) * k), Math.round((mezcla(hor + 20, hor * (movil ? .42 : .3), u) - LUNA.height / 2) * k), LUNA.width * k, LUNA.height * k); }
   // nubes
-  for (let n = 0; n < 7; n++) { const an = W + 170, x = mod(n * 97 + azar(n) * 70 + s * (1.1 + azar(n + 9)) - cam * (.03 + .02 * (n % 3)), an) - 120; pieza('nube', x, 6 + azar(n + 3) * horB * .42 + dh * (.35 + .2 * (n % 3)), hora, (n % 4) * 120, 120); }
+  for (let n = 0; n < 7; n++) { const an = W + 170, x = mod(n * 97 + azar(n) * 70 + s * (1.1 + azar(n + 9)) - lejos * (.03 + .02 * (n % 3)), an) - 120; pieza('nube', x, 6 + azar(n + 3) * horB * .42 + dh * (.35 + .2 * (n % 3)), hora, (n % 4) * 120, 120); }
   // montañas y pueblo
   pieza('volcan', W * (movil ? .56 : .66) - 236 - e.cam * (movil ? 9 : 12), horB - 107 + dh * .82, hora);
-  capa('bosque', cam * .1, horB - 36 + dh * .9, hora);
-  capa('pueblo', cam * .24 + (movil ? 40 : 6), horB - 44 + dh * .95, hora);
+  capa('bosque', lejos * .1, horB - 36 + dh * .9, hora);
+  capa('pueblo', lejos * .24 + (movil ? 40 : 6), horB - 44 + dh * .95, hora);
   // suelo: franjas que corren más rápido entre más cerca están
   porHora(hora, q => g.drawImage(suelos[q], 0, 0, suelos[q].width, suelos[q].height, 0, Math.round(hor * k), suelos[q].width * k, Math.round((H - horB) * k)));
   { const [ay, aw, ah] = ATLAS.suelo, paso = 10; porHora(hora, q => { for (let y = 0; y < ah && hor + y < H; y += paso) { const v = mezcla(.62, 1.22, y / ah); for (let X = -mod(cam * v, aw); X < W; X += aw) g.drawImage(atlas, 0, ay + q * ah + y, aw, paso, Math.round(X * k), Math.round((hor + 2 + y) * k), aw * k, paso * k); } }); }
-  capa('maguey', cam * .5, hor - 22, hora);
+  capa('maguey', lejos * .5, hor - 22, hora);
   // luciérnagas
   if (noche > .3) for (let n = 0; n < 16; n++) { const v = Math.sin(s * (.8 + azar(n)) + n * 2.1); if (v > .1) { g.globalAlpha = v * noche; const x = mod(azar(n + 60) * W * 1.2 - cam * .7 + Math.sin(s * .5 + n) * 8, W * 1.1), y = hor + 6 + azar(n + 61) * (H - hor) * .6 + Math.cos(s * .7 + n) * 5; cuadro(x, y, 1, 1, '#f4ff9c'); cuadro(x - 1, y, 3, 1, 'rgba(214,255,120,.35)'); cuadro(x, y - 1, 1, 3, 'rgba(214,255,120,.35)'); g.globalAlpha = 1; } }
 
@@ -437,12 +443,16 @@ function dibuja(e, ms) {
   // ataque en curso
   if (e.turno && e.c.pos) { const r = e.c.pos; if (e.turno.quien === 'propio') (EFECTOS[e.turno.efecto] || EFECTOS.casillas)(e.f, mano, r); else EFECTOS.contra(e.f, r, { x: xA, y: yA - 44 }); }
   // tules en primer plano: lo más rápido
-  capa('tule', cam * 1.75 + (movil ? 290 : 610 + Math.max(0, 330 - W) * .8), mezcla(H - (movil ? 46 : 70), H - (movil ? 26 : 44), baja), hora);
+  capa('tule', lejos * 1.75 + (movil ? 290 : 610 + Math.max(0, 330 - W) * .8), mezcla(H - (movil ? 46 : 70), H - (movil ? 26 : 44), baja), hora);
 }
 
 /* ---------- 7. Marcadores y diálogo ---------- */
-const ui = { rival: $('#m-rival'), propio: $('#m-propio'), consola: $('#consola'), hud: $('#hud'), nombre: $('#r-nombre'), nivel: $('#r-nivel'), tipo: $('#r-tipo'), vr: $('#r-vida'), va: $('#a-vida'), cuenta: $('#cuenta'), avance: $('#avance'), dialogo: $('#dialogo'), atacar: $('#b-atacar'), letrero: $('.letrero') };
-ui.avance.append(...combates.map(() => document.createElement('i'))); $('#de-cuantos').textContent = combates.length;
+const ui = { rival: $('#m-rival'), propio: $('#m-propio'), consola: $('#consola'), hud: $('#hud'), nombre: $('#r-nombre'), nivel: $('#r-nivel'), tipo: $('#r-tipo'), vr: $('#r-vida'), va: $('#a-vida'), cuenta: $('#cuenta'), avance: $('#avance'), ruta: $('#ruta'), dialogo: $('#dialogo'), atacar: $('#b-atacar'), letrero: $('.letrero') };
+ui.avance.append(...combates.map(() => document.createElement('i')));
+ui.ruta.append(...combates.map(c => {             // la ruta, a la orilla de la pantalla: cada rival es un atajo a su proyecto
+  const b = document.createElement('button'), im = new Image(); b.type = 'button'; b.title = c.titulo; b.setAttribute('aria-label', `Ir a ${c.titulo}`); im.src = c.ruta; im.alt = ''; b.append(im);
+  b.addEventListener('click', () => irAlCombate(c.i)); return b;
+})); $('#de-cuantos').textContent = combates.length;
 const ultimo = {}; const cambia = (id, v, fn) => { if (ultimo[id] !== v) { ultimo[id] = v; fn(v); } };
 const pasos = v => Math.ceil(v * 48) / 48;
 const barra = (el, v) => { el.style.transform = `scaleX(${v})`; el.className = v > .5 ? '' : v > .2 ? 'media' : 'critica'; };
@@ -451,10 +461,12 @@ function dice(t) { if (t === texto) return; letra = t.startsWith(texto) ? Math.m
 
 function marcadores(e) {
   const c = e.c, viva = c && (e.fase === 'turno' || e.fase === 'cae' || (e.fase === 'entra' && e.f > .72)), pelea = e.p > INICIO - .06;
-  cambia('hud', pelea, v => ui.consola.classList.toggle('ver', v)); cambia('propio', pelea, v => ui.propio.classList.toggle('ver', v)); cambia('rival', !!viva, v => ui.rival.classList.toggle('ver', v));
+  cambia('hud', pelea, v => { ui.consola.classList.toggle('ver', v); ui.ruta.classList.toggle('ver', v); }); cambia('propio', pelea, v => ui.propio.classList.toggle('ver', v)); cambia('rival', !!viva, v => ui.rival.classList.toggle('ver', v));
   if (c) cambia('quien', c.i, () => { ui.nombre.textContent = c.enemigo; ui.nivel.textContent = 'Nv. ' + c.nivel; ui.tipo.textContent = c.tipo; });
   cambia('vr', pasos(e.vidaR), v => barra(ui.vr, v)); cambia('va', pasos(e.vidaA), v => barra(ui.va, v));
-  cambia('n', e.vencidos, v => { ui.cuenta.textContent = v; [...ui.avance.children].forEach((x, i) => x.classList.toggle('listo', i < v)); });
+  cambia('ruta', c ? c.i : -1, v => [...ui.ruta.children].forEach((x, i) => { x.classList.toggle('actual', i === v); if (i === v) x.setAttribute('aria-current', 'step'); else x.removeAttribute('aria-current'); }));
+  cambia('sigue', !jugada && pelea, v => ui.dialogo.classList.toggle('sigue', v));
+  cambia('n', e.vencidos, v => { ui.cuenta.textContent = v; for (const g of [ui.avance, ui.ruta]) [...g.children].forEach((x, i) => x.classList.toggle('listo', i < v)); });
   // letrero de zona
   cambia('letrero', Math.round(campana(e.p, INICIO - .16, INICIO - .04, INICIO + .17) * 40) / 40, v => ui.letrero.style.setProperty('--baja', v));
   // ficha
@@ -471,60 +483,92 @@ function marcadores(e) {
 }
 
 /* ---------- 8. Órdenes y desplazamiento ---------- */
-const enPantallas = () => (scrollY - mundo.offsetTop) / S + LLEGADA;
-const yP = p => mundo.offsetTop + (p - LLEGADA) * S;
-/* El botón «juega» el guion: avanza a velocidad constante, momento por momento, hasta la siguiente parada.
-   Si se vuelve a presionar mientras corre, acelera; si la persona se desplaza por su cuenta, se detiene. */
-let jugada = null;
-function juega(desde, hasta) {
-  const pasosJ = [];
+let gesto = GESTO.escritorio, suavizado = LLEGADA - 1; // suavizado: el instante del guion que se está viendo
+const cuantos = combates.length;
+const enPantallas = () => (scrollY - mundo.offsetTop) / S + LLEGADA;  // u: avance del scroll, en pantallas
+const uFin = () => INICIO + cuantos * gesto;
+const yU = u => mundo.offsetTop + (u - LLEGADA) * S;
+const yZona = i => yU(INICIO + (i + .4) * gesto);
+const zonaDe = u => u < INICIO ? -1 : Math.min(cuantos, Math.floor((u - INICIO) / gesto)); // -1 llegada, 0… proyectos, último: despedida
+const pFicha = i => combates[i].tFicha + T.ficha * .42;
+
+/* La jugada avanza el guion con el reloj, momento por momento. Con el botón va a ritmo de juego y espera la siguiente orden;
+   con el scroll va resumida hasta la ficha, y se acelera si la persona sigue bajando. */
+let jugada = null, espera = null, camX = 0, horaX = 0;
+function juega(hasta, auto = false) {
+  const pasosJ = [], R = auto ? RAPIDO : RITMO, desde = suavizado; let resumido = false;
   for (const t of tramos) {
     const a = Math.max(t.a, desde), b = Math.min(t.b, hasta); if (b <= a) continue;
-    pasosJ.push({ a, b, ms: t.ms * (b - a) / (t.b - t.a) }); if (t.pausa && b === t.b && b < hasta) pasosJ.push({ a: b, b, ms: t.pausa });
+    if (auto && t.previo && desde <= t.previo.tTurnos) { resumido = true; continue; }
+    pasosJ.push({ a, b, ms: R[t.tipo] * (b - a) / (t.b - t.a) }); if (t.pausa && R.respiro && b === t.b && b < hasta) pasosJ.push({ a: b, b, ms: R.respiro });
   }
-  jugada = { pasos: pasosJ, n: 0, t: 0, vel: 1 }; sucio = true;
+  jugada = pasosJ.length ? { pasos: pasosJ, n: 0, t: 0, vel: 1, auto, resumido, z: zonaDe(enPantallas()), u: enPantallas() } : null; sucio = true;
 }
 function avanzaJugada(dt) {
-  jugada.t += dt * jugada.vel;
+  jugada.t += dt * jugada.vel; const n0 = jugada.n;
   while (jugada.n < jugada.pasos.length && jugada.t >= jugada.pasos[jugada.n].ms) { jugada.t -= jugada.pasos[jugada.n].ms; jugada.n++; }
-  const q = jugada.pasos[jugada.n], p = q ? mezcla(q.a, q.b, jugada.t / q.ms) : jugada.pasos.at(-1).b;
-  suavizado = p; scrollTo({ top: yP(p), behavior: 'instant' }); if (!q) jugada = null; sucio = true;
+  const q = jugada.pasos[jugada.n]; if (q && jugada.n !== n0 && Math.abs(q.a - jugada.pasos[jugada.n - 1].b) > .02) salta(q.a);
+  suavizado = q ? mezcla(q.a, q.b, q.ms ? jugada.t / q.ms : 1) : jugada.pasos.at(-1).b; if (!q) jugada = null; sucio = true;
 }
-const detiene = () => { if (jugada) { jugada = null; sucio = true; } };
-addEventListener('wheel', detiene, { passive: true }); addEventListener('touchmove', detiene, { passive: true });
-addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End)/.test(e.key) || e.key === ' ' && !e.target.closest('button')) detiene(); });
+function salta(p) {                               // cambia de instante sin brincos: la cámara y la luz se deslizan hasta su lugar
+  const x = estado(suavizado), y = estado(p), d = camX + x.cam - y.cam; camX = Math.abs(d) < 3 ? d : 0; horaX = Math.abs(d) < 3 ? horaX + x.hora - y.hora : 0; suavizado = p; sucio = true;
+}
+const coloca = p => { jugada = espera = null; camX = horaX = 0; suavizado = p; sucio = true; };
+function sigueScroll(dt) {
+  const u = enPantallas(), z = zonaDe(u);
+  if (espera && (z !== espera.z || Math.abs(u - espera.u) > .08)) { espera = null; if (jugada && !jugada.auto) jugada = null; } // la persona retomó el scroll
+  if (jugada && jugada.auto) { if (z !== jugada.z) jugada = null; else if (Math.abs(u - jugada.u) > .2) jugada.vel = 3; }
+  if (jugada) return avanzaJugada(dt);
+  if (espera) return;
+  if (z >= 0 && z < cuantos) {                    // en la zona de un proyecto: pelear hasta mostrar su ficha
+    const c = combates[z], fin = pFicha(z); if (Math.abs(suavizado - fin) < .002) return;
+    if (suavizado > fin) { if (suavizado < c.t1 + .3 && z === cuantos - 1 || suavizado < c.t1) { suavizado += (fin - suavizado) * (1 - Math.exp(-dt * .012)); sucio = true; if (suavizado - fin < .003) suavizado = fin; return; } salta(c.tFicha); }
+    else if (suavizado < (z ? pFicha(z - 1) - .01 : LLEGADA - 1.1)) salta(c.t0);
+    return juega(fin, true);
+  }
+  const meta = z < 0 ? Math.max(u, LLEGADA - 1) : Math.min(combates.at(-1).t1 + u - uFin(), total + 1), d = meta - suavizado;
+  if (z < 0 ? Math.abs(d) > .8 : suavizado < pFicha(cuantos - 1) - .01) return salta(meta);
+  if (Math.abs(d) > .0006) { suavizado += d * (1 - Math.exp(-dt * .015)); sucio = true; } else suavizado = meta;
+}
 
 const cortina = $('#cortina');
-function saltaA(y, foco, despues) {               // transición de pantalla y salto directo
-  detiene(); cortina.classList.add('cerrada');
-  setTimeout(() => { scrollTo({ top: typeof y === 'function' ? y() : y, behavior: 'instant' }); suavizado = enPantallas(); if (foco) { foco.setAttribute('tabindex', '-1'); foco.focus({ preventScroll: true }); }
+function saltaA(y, { foco, cubierto, despues } = {}) { // transición de pantalla y salto directo
+  if (jugada) jugada = null; cortina.classList.add('cerrada');
+  setTimeout(() => { scrollTo({ top: typeof y === 'function' ? y() : y, behavior: 'instant' }); if (cubierto) cubierto(); if (foco) { foco.setAttribute('tabindex', '-1'); foco.focus({ preventScroll: true }); }
     requestAnimationFrame(() => requestAnimationFrame(() => { cortina.classList.add('abriendo'); cortina.classList.remove('cerrada'); setTimeout(() => { cortina.classList.remove('abriendo'); if (despues) despues(); }, 260); })); }, 250);
 }
-const irAlCombate = i => saltaA(() => yP(combates[i].tFicha + T.ficha * .42));
-const irAProyectos = () => saltaA(() => yP(LLEGADA - .12), null, () => juega(LLEGADA - .12, paradas[0])); // la mascota llega y aparece el primer rival
-const yDe = id => () => { if (id === 'inicio') return 0; if (id === 'proyectos') return yP(paradas[0]); const el = document.getElementById(id); return el.getBoundingClientRect().top + scrollY - (el.tagName === 'SECTION' ? 0 : 88); };
+const aguarda = i => { espera = { z: i, u: enPantallas() }; };       // modo por turnos: nada avanza hasta que se presione el botón
+const irAlCombate = i => saltaA(() => yZona(i), { cubierto: () => coloca(pFicha(i)) });
+const irAProyectos = () => saltaA(() => yZona(0), { cubierto: () => { coloca(LLEGADA - .12); aguarda(0); }, despues: () => { if (espera) juega(paradas[0]); } }); // la mascota llega y aparece el primer rival
+const yDe = id => () => { if (id === 'inicio') return 0; if (id === 'proyectos') return yZona(0); const el = document.getElementById(id); return el.getBoundingClientRect().top + scrollY - (el.tagName === 'SECTION' ? 0 : 88); };
+const aHuella = () => saltaA(yDe('huella-digital'), { foco: $('#titulo-huella') });
 
 ui.atacar.addEventListener('click', () => {
   if (jugada) { jugada.vel = 3.5; return; }
-  const p = enPantallas(), s = paradas.find(x => x > p + .03);
-  if (s) juega(p, s); else saltaA(yDe('huella-digital'), $('#titulo-huella'));
+  const s = paradas.find(x => x > suavizado + .03); if (!s) return aHuella();
+  const i = combates.findIndex(c => s < c.t1); if (zonaDe(enPantallas()) !== i) scrollTo({ top: yZona(i), behavior: 'instant' }); // no se nota: la escena está fija
+  aguarda(i); juega(s);
 });
-$('#b-huir').addEventListener('click', () => saltaA(yDe('huella-digital'), $('#titulo-huella')));
+$('#b-huir').addEventListener('click', aHuella);
 $('#b-lista').addEventListener('click', () => lista.showModal());
 
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey) return; const id = a.hash.slice(1), i = fichas.findIndex(f => f.id === id);
   if (i < 0 && !document.getElementById(id)) return; e.preventDefault(); abreMenu(false); try { history.replaceState(null, '', a.hash); } catch { /* vista previa aislada */ }
-  if (i >= 0) irAlCombate(i); else if (id === 'proyectos') irAProyectos(); else saltaA(yDe(id), id === 'inicio' ? null : $('h2', document.getElementById(id)));
+  if (i >= 0) irAlCombate(i); else if (id === 'proyectos') irAProyectos(); else saltaA(yDe(id), { foco: id === 'inicio' ? null : $('h2,h3', document.getElementById(id)) });
 });
 // con teclado: al enfocar el enlace de una ficha, el combate salta a ella
-fichas.forEach((f, i) => f.addEventListener('focusin', () => { const p = enPantallas(), c = combates[i]; if (p < c.tFicha + .08 || p > c.t1 - .1) { detiene(); scrollTo({ top: yP(c.tFicha + T.ficha * .42), behavior: 'instant' }); suavizado = enPantallas(); } }));
+fichas.forEach((f, i) => f.addEventListener('focusin', () => { const c = combates[i]; if (suavizado < c.tFicha + .08 || suavizado > c.t1 - .1) { scrollTo({ top: yZona(i), behavior: 'instant' }); coloca(pFicha(i)); } }));
 
-function alHash() { escena.scrollLeft = escena.scrollTop = 0; const id = location.hash.slice(1); if (!id) return; const i = fichas.findIndex(f => f.id === id); if (i >= 0) scrollTo({ top: yP(combates[i].tFicha + T.ficha * .42), behavior: 'instant' }); else if (document.getElementById(id)) scrollTo({ top: yDe(id)(), behavior: 'instant' }); suavizado = enPantallas(); }
+function alHash() {
+  escena.scrollLeft = escena.scrollTop = 0; const id = location.hash.slice(1); if (!id) return; const i = fichas.findIndex(f => f.id === id);
+  if (i >= 0) { scrollTo({ top: yZona(i), behavior: 'instant' }); coloca(pFicha(i)); }
+  else if (document.getElementById(id)) { scrollTo({ top: yDe(id)(), behavior: 'instant' }); if (id === 'proyectos') { coloca(paradas[0]); aguarda(0); } }
+}
 addEventListener('hashchange', alHash);
 
 /* ---------- Bucle: sigue al scroll con suavidad y descansa cuando nada cambia ---------- */
-let suavizado = 0, previo = 0, antes = 0, sucio = true, listo = false, qInicio = 0;
+let previo = 0, antes = 0, sucio = true, listo = false, qInicio = 0, uVisto = 0;
 const enVista = new Set();                        // el valle solo se dibuja cuando se ve el inicio o el combate
 const inicio = $('#inicio');
 function cuadroNuevo(ms) {
@@ -533,18 +577,18 @@ function cuadroNuevo(ms) {
     const q = topar(scrollY / S), d = q - qInicio; if (Math.abs(d) > .0006) { qInicio += d * (1 - Math.exp(-dt * .015)); sucio = true; } else qInicio = q;
     if (!sucio && ms - previo < 80) return; previo = ms; sucio = false; dibujaInicio(qInicio, ms); return;
   }
-  if (jugada) avanzaJugada(dt);
-  else { const meta = topar(enPantallas(), LLEGADA - 1, total + 1), d = meta - suavizado; if (Math.abs(d) > .0006) { suavizado += d * (Math.abs(d) > 2 ? 1 : 1 - Math.exp(-dt * .015)); sucio = true; } else suavizado = meta; }
+  sigueScroll(dt); const u = enPantallas(); if (Math.abs(u - uVisto) > .0006) { uVisto += (u - uVisto) * (1 - Math.exp(-dt * .015)); sucio = true; }
+  if (camX || horaX) { const f = Math.exp(-dt * .006); camX = Math.abs(camX) < .002 ? 0 : camX * f; horaX = Math.abs(horaX) < .004 ? 0 : horaX * f; sucio = true; }
   if (!sucio && ms - previo < 80) return; previo = ms; sucio = false;
-  const e = estado(suavizado); dibuja(e, ms); marcadores(e);
+  const e = estado(suavizado, !!jugada && jugada.resumido); e.cam += camX; e.hora = topar(e.hora + horaX, 0, 4); e.u = uVisto; dibuja(e, ms); marcadores(e);
 }
-{ const o = new IntersectionObserver(l => { l.forEach(e => enVista[e.isIntersecting ? 'add' : 'delete'](e.target)); lienzo.style.visibility = enVista.size ? '' : 'hidden'; sucio = true; }); o.observe(inicio); o.observe(mundo); }
+{ const o = new IntersectionObserver(l => { l.forEach(e => enVista[e.isIntersecting ? 'add' : 'delete'](e.target)); lienzo.style.visibility = enVista.size ? '' : 'hidden'; sucio = true; if (!enVista.has(mundo)) jugada = espera = null; }); o.observe(inicio); o.observe(mundo); }
 addEventListener('resize', () => { if (listo) { mideMarcadores(); sucio = true; } });
 let anchoPrevio = 0, altoPrevio = 0;
-new ResizeObserver(() => { const w = escena.clientWidth, h = escena.clientHeight; if (w === anchoPrevio && h === altoPrevio) return; const p = suavizado, dentro = listo && enPantallas() > LLEGADA && enPantallas() < total; anchoPrevio = w; altoPrevio = h; mide(); if (dentro) scrollTo({ top: yP(p), behavior: 'instant' }); sucio = true; }).observe(escena);
+new ResizeObserver(() => { const w = escena.clientWidth, h = escena.clientHeight; if (w === anchoPrevio && h === altoPrevio) return; const u = enPantallas(), z = zonaDe(u), dentro = listo && u > LLEGADA && u < uFin() + .28; anchoPrevio = w; altoPrevio = h; mide(); if (dentro) { scrollTo({ top: z >= 0 && z < cuantos ? yZona(z) : yU(Math.min(u, uFin() + .28)), behavior: 'instant' }); if (espera) aguarda(espera.z); } sucio = true; }).observe(escena);
 
 const carga = (im, src) => new Promise((si, no) => { im.onload = si; im.onerror = no; if (src) im.src = src; else if (im.complete) im.naturalWidth ? si() : no(); });
 Promise.all([carga(atlas, 'assets/img/escena/paisaje.png'), carga(deEspaldas, 'assets/img/criaturas/lagarto-espalda.png'), carga(deFrente, 'assets/img/criaturas/lagarto-frente.png'), ...combates.map(c => carga(c.img)), document.fonts ? document.fonts.ready : 0])
-  .then(() => { mide(); listo = true; suavizado = enPantallas(); qInicio = topar(scrollY / S); alHash(); requestAnimationFrame(ms => { cuadroNuevo(ms); raiz.classList.add('listo'); }); FONDOS.forEach(d => pintaCielo(d, true)); })
+  .then(() => { mide(); listo = true; uVisto = enPantallas(); { const z = zonaDe(uVisto); suavizado = z < 0 ? Math.max(uVisto, LLEGADA - 1) : z < cuantos ? pFicha(z) : total; } qInicio = topar(scrollY / S); alHash(); requestAnimationFrame(ms => { cuadroNuevo(ms); raiz.classList.add('listo'); }); FONDOS.forEach(d => pintaCielo(d, true)); })
   .catch(() => { raiz.classList.remove('juego'); mundo.style.height = ''; });
 })();
